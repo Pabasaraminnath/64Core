@@ -1,5 +1,6 @@
 import pygame
 import board
+import pieces
 
 pygame.init()
 
@@ -30,12 +31,37 @@ pieces={
 for piece in pieces:
     pieces[piece]=pygame.image.load("png/"+ pieces[piece]+".png")
     pieces[piece]=pygame.transform.scale(pieces[piece],(70,70))
+
+selected = None
+moves =[]
+selected_color = (255,255,0)
+
 running = True
 
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+
+        if event.type== pygame.MOUSEBUTTONDOWN:
+            x = event.pos[0] // 80
+            y= event.pos[1] // 80
+
+            if selected == None:
+                piece = board.board[y][x]
+
+                if piece == "R" or piece =="r":
+                    selected =(y,x)
+                    moves = pieces.rook_moves(board.board,y,x)
+            else:
+                if (y,x) in moves:
+                    old_y,old_x = selected
+
+                    board.board[y][x]=board.board[old_y][old_x]
+                    board.board[old_y][old_x]="."
+                selected = None
+                moves =[]   
+
 
     for row in range(8):
         for col in range(8):
@@ -51,6 +77,8 @@ while running:
 
             if piece != ".":
                 screen.blit(pieces[piece],(x + 5,y + 5))
+            if selected == (row,col):
+                pygame.draw.rect(screen,selected_color,(x,y,80,80),4)
     pygame.display.update() 
 
 pygame.quit()     
