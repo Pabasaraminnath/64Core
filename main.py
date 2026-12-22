@@ -10,10 +10,11 @@ pygame.display.set_caption("64Core")
 light = pygame.image.load("png/tile_light.png")
 dark = pygame.image.load("png/tile_dark.png")
 
+
 light =pygame.transform.scale(light,(80,80))
 dark = pygame.transform.scale(dark,(80,80))
 
-pieces={
+images={
      "K":"white_king",
      "Q":"white_queen",
      "R":"white_rook",
@@ -29,8 +30,8 @@ pieces={
 }
 
 for piece in pieces:
-    pieces[piece]=pygame.image.load("png/"+ pieces[piece]+".png")
-    pieces[piece]=pygame.transform.scale(pieces[piece],(70,70))
+    images[piece]=pygame.image.load("png/"+ images[piece]+".png")
+    images[piece]=pygame.transform.scale(images[piece],(70,70))
 
 selected = None
 moves =[]
@@ -53,6 +54,9 @@ while running:
                 if piece == "R" or piece =="r":
                     selected =(y,x)
                     moves = pieces.rook_moves(board.board,y,x)
+                elif piece == "B" or piece == "b":
+                    selected =(y,x)
+                    moves = pieces.bishop_moves(board.board,y,x)
             else:
                 if (y,x) in moves:
                     old_y,old_x = selected
@@ -73,10 +77,14 @@ while running:
             else:
                 screen.blit(dark,(x,y))
 
+            if(row,col)in moves:
+              pygame.draw.circle(screen,(0,200,0),(x + 40,y+40),10)
+
+
             piece =board.board[row][col]
 
             if piece != ".":
-                screen.blit(pieces[piece],(x + 5,y + 5))
+                screen.blit(images[piece],(x + 5,y + 5))
             if selected == (row,col):
                 pygame.draw.rect(screen,selected_color,(x,y,80,80),4)
     pygame.display.update() 
