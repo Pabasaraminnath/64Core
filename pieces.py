@@ -155,6 +155,26 @@ def queen_moves(board,row,col):
 
     return moves
 
+def king_moves(board,row,col):
+    moves =[]
+
+    positions =[
+        (-1,-1),(-1,0),(-1,1),
+        (0,-1),(0,1),
+        (1,-1),(1,0),(1,1)
+
+    ]
+    for r,c in positions:
+        new_row = row + r
+        new_col = col + c
+
+        if new_row >= 0 and new_row < 8 and new_col >= 0 and new_col< 8:
+            if board[new_row][new_col] ==".":
+                moves.append((new_row,new_col))
+            elif board[new_row][new_col].isupper() != board[row][col].isupper():
+                moves.append((new_row,new_col))
+    return moves
+
 
 
 
