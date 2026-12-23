@@ -37,6 +37,9 @@ selected = None
 moves =[]
 turn ="white"
 game_over = False
+promote = False
+pos = None
+choices =["Q","R","B","N"]
 message =""
 selected_color = (255,255,0)
 
@@ -50,6 +53,41 @@ while running:
         if event.type== pygame.MOUSEBUTTONDOWN:
             if game_over:
                 continue
+
+            if promote:
+                for i,choice in enumerate(choices):
+                    rect = pygame.Rect(160 + i * 80,280,80,80)
+
+                    if rect.collidepoint(event.pos):
+                        r,c = pos
+
+                        if board.board[r][c] == "P":
+                            board.board[r][c] = choice
+                        else:
+                            board.board[r][c] = choice.lower()
+
+                        promote = False
+                        pos = None
+
+                        if turn == "white":
+                            turn = "black"
+                        else:
+                            turn ="white"
+
+                        if pieces.in_check(board.board,turn):
+                            if not pieces.has_move(board.board,turn):
+                                game_over = True
+                                message = turn + "is checkmate"
+                        else:
+                            if not pieces.has_move(board.board,turn):
+                                game_over = True
+                                message = "Stalemate"
+
+                        selected = None
+                        moves = []
+                        break
+                continue
+            
             x = event.pos[0] // 80
             y= event.pos[1] // 80
 
@@ -74,16 +112,18 @@ while running:
                     selected = (y,x)
                     moves =pieces.legal(board.board,y,x,turn)
             else:
-                if (y,x) in moves:
-                    old_y,old_x = selected
-                    board.board[y][x] = board.board[old_y][old_x]
-                    board.board[old_y][old_x] ="."
 
-                    if board.board[y][x] == "P" and y == 0:
-                        board.board[y][x] ="Q"
-                    elif board.board[y][x] == "p" and y ==7:
-                        board.board[y][x] == "q"
-                        
+             if(y,x) in moves:
+                old_y,old_x = selected
+                piece = board.board[old_y][old_x]
+
+                board.board[y][x] = piece
+                board.board[old_y][old_x] ="."
+
+                if board.board[y][x]=="P" and y == 0 or board.board[y][x] == "p" and y == 7:
+                    promote = True
+                    pos = (y,x)
+                else:
                     if turn =="white":
                           turn="black"
                     else:
@@ -102,14 +142,6 @@ while running:
                     moves =[]
                     
 
-                else:
-                        piece=board.board[y][x]
-                        if piece != "." and(piece.isupper()and turn =="white" or piece.islower() and turn =="black"):
-                            selected=(y,x)
-                            moves = pieces.legal(board.board,y,x,turn)
-                        else:
-                            selected = None
-                            moves =[]
                             
 
 
@@ -139,6 +171,17 @@ while running:
                 font = pygame.font.SysFont(None,50)  
                 text = font.render(message,True,(255,0,0))
                 screen.blit(text,(150,300))
+    if promote:
+        for i,choice in enumerate(choices):
+            x =160 + i * 80
+            pygame.draw.rect(screen,(210,190,150),(x,280,80,80))
+            pygame.draw.rect(screen,(80,60,40),(x,280,80,80),2)
+
+            piece = choice
+
+            if board.board[pos[0]][pos[1]] == "p":
+                piece = choice.lower()
+            screen.blit(images[piece],(x + 5,285))
     pygame.display.update() 
 
 pygame.quit()     
