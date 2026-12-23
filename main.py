@@ -53,43 +53,46 @@ while running:
                 piece = board.board[y][x]
                 if piece =="P" and turn =="white" or piece =="p" and turn =="black":
                     selected=(y,x)
-                    moves = pieces.pawn_moves(board.board,y,x)
+                    moves = pieces.legal(board.board,y,x,turn)
                 elif piece == "R" and turn=="white" or piece =="r" and turn =="black":
                     selected =(y,x)
-                    moves = pieces.rook_moves(board.board,y,x)
+                    moves = pieces.legal(board.board,y,x)
                 elif piece == "B" and turn =="white" or piece == "b" and turn =="black":
                     selected =(y,x)
-                    moves = pieces.bishop_moves(board.board,y,x)
+                    moves = pieces.legal(board.board,y,x,turn)
                 elif piece == "N" and turn=="white" or piece == "n" and turn=="black":
                      selected =(y,x)
-                     moves = pieces.knight_moves(board.board,y,x)
+                     moves = pieces.legal(board.board,y,x,turn)
                 elif piece == "Q" and turn=="white" or piece == "q" and turn =="black":
                     selected = (y,x)
-                    moves = pieces.queen_moves(board.board,y,x)
+                    moves = pieces.legal(board.board,y,x,turn)
                 elif piece == "K" and turn=="white" or piece == "k" and turn=="black":
                     selected = (y,x)
-                    moves =pieces.king_moves(board.board,y,x)
+                    moves =pieces.legal(board.board,y,x,turn)
             else:
                 if (y,x) in moves:
                     old_y,old_x = selected
-
-                    temp=[row[:] for row in board.board]
-                    temp[y][x] = temp[old_y][old_x]
-                    temp[old_y][old_x] ="."
-
-                    if not pieces.in_check(temp,turn):
-                        board.board[y][x]=board.board[old_y][old_x]
-                        board.board[old_y][old_x]="."
-
+                    board.board[y][x] = board.board[old_y][old_x]
+                    board.board[old_y][old_x] ="."
                     if turn =="white":
-                        turn="black"
+                          turn="black"
                     else:
-                        turn ="white"
+                         turn ="white"
+                    
+                    selected =None
+                    moves =[]
                     
 
-                
-                selected = None
-                moves =[]   
+                else:
+                        piece=board.board[y][x]
+                        if piece != "." and(piece.isupper()and turn =="white" or piece.islower() and turn =="black"):
+                            selected=(y,x)
+                            moves = pieces.legal_moves(board.board,y,x,turn)
+                        else:
+                            selected = None
+                            moves =[]
+                            
+
 
 
     for row in range(8):

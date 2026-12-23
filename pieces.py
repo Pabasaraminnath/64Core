@@ -231,4 +231,30 @@ def in_check(board,color):
     else:
         return attacked(board,row,col,"black")
 
+def legal(board,row,col,color):
+    piece = board[row][col]
 
+    if piece.lower()=="p":
+        moves = pawn_moves(board,row,col)
+    elif piece.lower() =="r":
+        moves = rook_moves(board,row,col)
+    elif piece.lower() =="b":
+        moves = bishop_moves(board,row,col)
+    elif piece.lower() =="n":
+        moves = knight_moves(board,row,col)
+    elif piece.lower() =="q":
+        moves = queen_moves(board,row,col)
+    elif piece.lower() =="k":
+        moves = king_moves(board,row,col)
+
+    legal =[]
+
+    for move in moves:
+       new_y,new_x = move
+       temp = [row[:] for row in board]
+       temp[new_y][new_x]=piece
+       temp[row][col] ="."
+
+       if not in_check(temp,color):
+          legal.append(move)
+    return legal
