@@ -36,6 +36,12 @@ for piece in images:
 selected = None
 moves =[]
 turn ="white"
+white_king = False
+black_king = False
+white_left_rook = False
+white_right_rook = False
+black_left_rook = False
+black_right_rook = False
 game_over = False
 promote = False
 pos = None
@@ -116,6 +122,14 @@ while running:
                 if(y,x) in moves:
                     old_y,old_x = selected
                     piece = board.board[old_y][old_x]
+
+                    if piece == "K":
+                        white_king = True
+                    elif piece == "k":
+                        black_king = True
+
+                    if piece == "R" and old_y == 7 and old_x == 0:
+                       white_left_rook = True
 
                     board.board[y][x] = piece
                     board.board[old_y][old_x] ="."
