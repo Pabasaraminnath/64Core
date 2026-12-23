@@ -35,6 +35,7 @@ for piece in images:
 
 selected = None
 moves =[]
+turn ="white"
 selected_color = (255,255,0)
 
 running = True
@@ -50,26 +51,29 @@ while running:
 
             if selected == None:
                 piece = board.board[y][x]
-                if piece =="P" or piece =="p":
+                if piece =="P" and turn =="white" or piece =="p" and turn =="black":
                     selected=(y,x)
                     moves = pieces.pawn_moves(board.board,y,x)
-                elif piece == "R" or piece =="r":
+                elif piece == "R" and turn=="white" or piece =="r" and turn =="black":
                     selected =(y,x)
                     moves = pieces.rook_moves(board.board,y,x)
-                elif piece == "B" or piece == "b":
+                elif piece == "B" and turn =="white" or piece == "b" and turn =="black":
                     selected =(y,x)
                     moves = pieces.bishop_moves(board.board,y,x)
-                elif piece == "N" or piece == "n":
+                elif piece == "N" and turn=="white" or piece == "n" and turn=="black":
                      selected =(y,x)
                      moves = pieces.knight_moves(board.board,y,x)
-                elif piece == "Q" or piece == "q":
+                elif piece == "Q" and turn=="white" or piece == "q" and turn =="black":
                     selected = (y,x)
                     moves = pieces.queen_moves(board.board,y,x)
-                elif piece == "K" or piece == "k":
-                    selected =(y,x)
+                elif piece == "K" and turn=="white" or piece == "k" and turn=="black":
                     moves =pieces.king_moves(board.board,y,x)
             else:
                 if (y,x) in moves:
+                    if turn =="white":
+                        turn="black"
+                    else:
+                        turn ="white"
                     old_y,old_x = selected
 
                     board.board[y][x]=board.board[old_y][old_x]
