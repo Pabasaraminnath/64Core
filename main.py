@@ -36,6 +36,8 @@ for piece in images:
 selected = None
 moves =[]
 turn ="white"
+game_over = False
+message =""
 selected_color = (255,255,0)
 
 running = True
@@ -46,16 +48,18 @@ while running:
             running = False
 
         if event.type== pygame.MOUSEBUTTONDOWN:
+            if game_over:
+                continue
             x = event.pos[0] // 80
             y= event.pos[1] // 80
 
             if selected == None:
                 piece = board.board[y][x]
                 if piece =="P" and turn =="white" or piece =="p" and turn =="black":
-                    selected=(y,x)
+                    selected=(y,x,turn)
                     moves = pieces.legal(board.board,y,x,turn)
                 elif piece == "R" and turn=="white" or piece =="r" and turn =="black":
-                    selected =(y,x)
+                    selected =(y,x,turn)
                     moves = pieces.legal(board.board,y,x)
                 elif piece == "B" and turn =="white" or piece == "b" and turn =="black":
                     selected =(y,x)
@@ -78,6 +82,15 @@ while running:
                           turn="black"
                     else:
                          turn ="white"
+
+                    if pieces.in_check(board.board,turn):
+                        if not pieces.has_move(board.board,turn):
+                            game_over = True
+                            message = turn + "is checkmate"
+                    else:
+                        if not pieces.has_move(board.board,turn):
+                            game_over = True
+                            message ="Stalemate"
                     
                     selected =None
                     moves =[]
@@ -87,7 +100,7 @@ while running:
                         piece=board.board[y][x]
                         if piece != "." and(piece.isupper()and turn =="white" or piece.islower() and turn =="black"):
                             selected=(y,x)
-                            moves = pieces.legal_moves(board.board,y,x,turn)
+                            moves = pieces.legal(board.board,y,x,turn)
                         else:
                             selected = None
                             moves =[]
@@ -115,6 +128,11 @@ while running:
                 screen.blit(images[piece],(x + 5,y + 5))
             if selected == (row,col):
                 pygame.draw.rect(screen,selected_color,(x,y,80,80),4)
+
+            if game_over:
+                font = pygame.font.SysFont(None,50)  
+                text = font.render(message,True,(255,0,0))
+                screen.blit(text,(150,300))
     pygame.display.update() 
 
 pygame.quit()     
