@@ -231,7 +231,7 @@ def in_check(board,color):
     else:
         return attacked(board,row,col,"black")
 
-def legal(board,row,col,color):
+def legal(board,row,col,color,rights=None):
     piece = board[row][col]
 
     if piece.lower()=="p":
@@ -246,6 +246,9 @@ def legal(board,row,col,color):
         moves = queen_moves(board,row,col)
     elif piece.lower() =="k":
         moves = king_moves(board,row,col)
+
+        if rights != None:
+            if color
 
     legal =[]
 

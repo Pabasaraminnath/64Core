@@ -42,6 +42,16 @@ white_left_rook = False
 white_right_rook = False
 black_left_rook = False
 black_right_rook = False
+
+rights =[
+    white_king,
+    black_king,
+    white_left_rook,
+    white_right_rook,
+    black_left_rook,
+    black_right_rook
+
+]
 game_over = False
 promote = False
 pos = None
@@ -101,27 +111,43 @@ while running:
                 piece = board.board[y][x]
                 if piece =="P" and turn =="white" or piece =="p" and turn =="black":
                     selected=(y,x)
-                    moves = pieces.legal(board.board,y,x,turn)
+                    rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
+                    moves = pieces.legal(board.board,y,x,turn,rights)
                 elif piece == "R" and turn=="white" or piece =="r" and turn =="black":
                     selected =(y,x)
-                    moves = pieces.legal(board.board,y,x,turn)
+                    rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
+                    moves = pieces.legal(board.board,y,x,turn,rights)
                 elif piece == "B" and turn =="white" or piece == "b" and turn =="black":
                     selected =(y,x)
-                    moves = pieces.legal(board.board,y,x,turn)
+                    rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
+                    moves = pieces.legal(board.board,y,x,turn,rights)
                 elif piece == "N" and turn=="white" or piece == "n" and turn=="black":
                      selected =(y,x)
-                     moves = pieces.legal(board.board,y,x,turn)
+                     rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
+                     moves = pieces.legal(board.board,y,x,turn,rights)
                 elif piece == "Q" and turn=="white" or piece == "q" and turn =="black":
                     selected = (y,x)
-                    moves = pieces.legal(board.board,y,x,turn)
+                    rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
+                    moves = pieces.legal(board.board,y,x,turn,rights)
                 elif piece == "K" and turn=="white" or piece == "k" and turn=="black":
                     selected = (y,x)
-                    moves =pieces.legal(board.board,y,x,turn)
+                    rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
+                    moves = pieces.legal(board.board,y,x,turn,rights)
             else:
 
                 if(y,x) in moves:
                     old_y,old_x = selected
                     piece = board.board[old_y][old_x]
+
+                    if board.board[y][x] == "R" and y == 7 and x == 0:
+                        white_left_rook = True
+                    elif board.board[y][x] =="R" and y==7 and x == 7:
+                        white_right_rook = True
+
+                    if board.board[y][x] =="r" and y == 0 and x==0:
+                        black_left_rook = True
+                    elif board.board[y][x] == "r" and y == 0 and x ==7:
+                        black_right_rook = True
 
                     if piece == "K":
                         white_king = True
@@ -130,9 +156,32 @@ while running:
 
                     if piece == "R" and old_y == 7 and old_x == 0:
                        white_left_rook = True
+                    elif piece =="R" and old_y ==7 and old_x ==7:
+                        white_right_rook = True
+
+                    if piece == "r" and old_y ==0 and old_x == 0:
+                        black_left_rook = True
+                    elif piece == "r" and old_y == 0 and old_x == 7:
+                        black_right_rook =True
 
                     board.board[y][x] = piece
                     board.board[old_y][old_x] ="."
+
+                    if piece=="K" and old_y ==7 and old_x == 4 and y ==7 and x ==6:
+                        board.board[7][5] ="R"
+                        board.board[7][7] ="."
+
+                    elif piece == "K" and old_y == 7 and old_x == 4 and y ==7 and x==2:
+                        board.board[7][3] ="R"
+                        board.board[7][0]="."
+
+                    elif piece == "k" and old_y==0 and old_x==4 and y == 0 and x ==6:
+                        board.board[0][5] ="r"
+                        board.board[0][7] ="."
+
+                    elif piece =="k" and old_y ==0 and old_x == 4 and y == 0 and x==2:
+                        board.board[0][3] ="r"
+                        board.board[0][0] ="."
 
                     if board.board[y][x]=="P" and y == 0 or board.board[y][x] == "p" and y == 7:
                         promote = True
