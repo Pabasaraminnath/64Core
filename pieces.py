@@ -248,7 +248,30 @@ def legal(board,row,col,color,rights=None):
         moves = king_moves(board,row,col)
 
         if rights != None:
-            if color
+            if color == "white" and row == 7 and col == 4:
+                if not rights[0] and not in_check(board,"white"):
+                    if not rights[3] and board [7][5] == "." and board[7][6] ==".":
+                        if board[7][7] =="R":
+                            if not attacked(board,7,5,"white") and not attacked(board,7,6,"white"):
+                              moves.append((7,6))
+
+                    if not rights[2] and board[7][1] == "." and board [7][2] =="." and board[7][3] ==".":
+                        if board[7][0] =="R":
+                            if not attacked(board,7,3,"white") and not attacked(board,7,2,"white"):
+                              moves.append((7,2))
+
+            elif color == "black" and row == 0 and col == 4:
+                if not rights[1] and not in_check(board,"black"):
+                    if not rights[5] and board[0][5] == "." and board[0][6] == ".":
+                        if board[0][7] == "r":
+                            if not attacked(board,0,5,"black") and not attacked(board,0,6,"black"):
+                              moves.append((0,6))
+
+                    if not rights[4] and board[0][1]== "." and board [0][2] =="." and board[0][3] == ".":
+                        if board[0][0] =="r":
+                            if not attacked(board,0,3,"black") and not attacked(board,0,2,"black"):
+                              moves.append((0,2))
+
 
     legal =[]
 
