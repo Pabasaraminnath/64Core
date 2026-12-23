@@ -36,6 +36,7 @@ for piece in images:
 selected = None
 moves =[]
 turn ="white"
+last_pawn = None
 white_king = False
 black_king = False
 white_left_rook = False
@@ -112,32 +113,44 @@ while running:
                 if piece =="P" and turn =="white" or piece =="p" and turn =="black":
                     selected=(y,x)
                     rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                    moves = pieces.legal(board.board,y,x,turn,rights)
+                    moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
                 elif piece == "R" and turn=="white" or piece =="r" and turn =="black":
                     selected =(y,x)
                     rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                    moves = pieces.legal(board.board,y,x,turn,rights)
+                    moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
                 elif piece == "B" and turn =="white" or piece == "b" and turn =="black":
                     selected =(y,x)
                     rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                    moves = pieces.legal(board.board,y,x,turn,rights)
+                    moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
                 elif piece == "N" and turn=="white" or piece == "n" and turn=="black":
                      selected =(y,x)
                      rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                     moves = pieces.legal(board.board,y,x,turn,rights)
+                     moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
                 elif piece == "Q" and turn=="white" or piece == "q" and turn =="black":
                     selected = (y,x)
                     rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                    moves = pieces.legal(board.board,y,x,turn,rights)
+                    moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
                 elif piece == "K" and turn=="white" or piece == "k" and turn=="black":
                     selected = (y,x)
                     rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                    moves = pieces.legal(board.board,y,x,turn,rights)
+                    moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
             else:
 
                 if(y,x) in moves:
                     old_y,old_x = selected
+                    old_last_pawn = last_pawn
                     piece = board.board[old_y][old_x]
+                if old_last_pawn != None:
+                    if piece.lower() == "p" and old_x != x and board.board[y][x]==".":
+                         board.board[old_last_pawn[0]][old_last_pawn[1]] ="."
+
+                    last_pawn = None
+
+                    if piece == "P" and old_y -y ==2:
+                        last_pawn = (y,x)
+                    elif piece =="p" and y - old_y == 2:
+                        last_pawn =(y,x)
+
 
                     if board.board[y][x] == "R" and y == 7 and x == 0:
                         white_left_rook = True
@@ -207,7 +220,7 @@ while running:
                    piece = board.board[y][x]
                    if piece != "." and (piece.isupper() and turn == "white" or piece.islower() and turn == "black"):
                        selected = (y,x)
-                       moves = pieces.legal(board.board,y,x,turn)
+                       moves = pieces.legal(board.board,y,x,turn,last_pawn)
                    else:
                        selected = None 
                        moves = []

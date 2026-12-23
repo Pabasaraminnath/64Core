@@ -1,4 +1,4 @@
-def pawn_moves(board,row,col):
+def pawn_moves(board,row,col,last_pawn = None):
     moves = []
 
     piece = board[row][col]
@@ -11,6 +11,12 @@ def pawn_moves(board,row,col):
 
             if row == 6 and board[row - 2][col] == ".":
                 moves.append((row- 2,col))
+
+        if row == 3 and last_pawn != None:
+            if last_pawn[0] ==row and abs(last_pawn[1] - col) == 1:
+                if board[last_pawn[0]][last_pawn[1]] == "p":
+                    moves.append((row - 1,last_pawn[1]))
+    
 
         if row > 0 and col > 0:
             if board[row - 1][col - 1].islower():
@@ -34,7 +40,10 @@ def pawn_moves(board,row,col):
         if row < 7 and col < 7:
             if board[row + 1][col + 1].isupper():
                 moves.append((row + 1,col + 1))
-
+        if row == 4 and last_pawn != None:
+            if last_pawn[0] == row and abs(last_pawn[1] - col) == 1:
+                if board[last_pawn[0]][last_pawn[1]]=="P":
+                    moves.append((row + 1,last_pawn[1]))
     return moves
 def rook_moves(board,row,col):
     moves = []
@@ -231,11 +240,11 @@ def in_check(board,color):
     else:
         return attacked(board,row,col,"black")
 
-def legal(board,row,col,color,rights=None):
+def legal(board,row,col,color,rights=None,last_pawn = None):
     piece = board[row][col]
 
     if piece.lower()=="p":
-        moves = pawn_moves(board,row,col)
+        moves = pawn_moves(board,row,col,last_pawn)
     elif piece.lower() =="r":
         moves = rook_moves(board,row,col)
     elif piece.lower() =="b":
