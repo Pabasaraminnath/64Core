@@ -13,7 +13,7 @@ def pawn_moves(board,row,col):
                 moves.append((row- 2,col))
 
         if row > 0 and col > 0:
-            if board[row - 1][col].islower():
+            if board[row - 1][col - 1].islower():
                 moves.append((row -1,col -1))
         if row > 0 and col < 7:
             if board[row -1][col + 1].islower():
@@ -29,7 +29,7 @@ def pawn_moves(board,row,col):
                 moves.append((row + 2,col))
 
         if row < 7 and col > 0:
-            if board[row + 1][col].isupper():
+            if board[row + 1][col -1].isupper():
                 moves.append((row + 1,col - 1))
         if row < 7 and col < 7:
             if board[row + 1][col + 1].isupper():
