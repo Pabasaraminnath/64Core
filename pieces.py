@@ -175,7 +175,45 @@ def king_moves(board,row,col):
                 moves.append((new_row,new_col))
     return moves
 
+def attacked(board,row,col,color):
+    for r in range(8):
+        for c in range(8):
+            piece=board[r][c]
 
+            if color == "white" and piece.islower():
+                if piece =="p":
+                    moves = [(r + 1, c - 1), (r + 1, c + 1)]
+                elif piece =="r":
+                    moves=rook_moves(board,r,c)
+                elif piece =="b":
+                    moves=bishop_moves(board,r,c)
+                elif piece =="n":
+                    moves=knight_moves(board,r,c)
+                elif piece =="q":
+                    moves= queen_moves(board,r,c)
+                elif piece =="k":
+                    moves = king_moves(board,r,c)
+
+                if(row,col) in moves:
+                    return True
+            elif color =="black" and piece.isupper():
+                if piece=="P":
+                    moves = [(r - 1, c - 1), (r - 1, c + 1)]
+                elif piece=="R":
+                    moves=rook_moves(board,r,c)
+                elif piece=="B":
+                    moves =bishop_moves(board,r,c)
+                elif piece=="N":
+                    moves =knight_moves(board,r,c)
+                elif piece=="Q":
+                    moves = queen_moves(board,r,c)
+                elif piece=="K":
+                    moves = king_moves(board,r,c)
+
+                if (row,col) in moves:
+                    return True
+    return False
+                    
 
 
 
