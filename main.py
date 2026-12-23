@@ -78,6 +78,12 @@ while running:
                     old_y,old_x = selected
                     board.board[y][x] = board.board[old_y][old_x]
                     board.board[old_y][old_x] ="."
+
+                    if board.board[y][x] == "P" and y == 0:
+                        board.board[y][x] ="Q"
+                    elif board.board[y][x] == "p" and y ==7:
+                        board.board[y][x] == "q"
+                        
                     if turn =="white":
                           turn="black"
                     else:
