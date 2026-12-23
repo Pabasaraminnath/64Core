@@ -6,9 +6,36 @@ def pawn_moves(board,row,col):
     if piece == "P":
         direction = -1
 
-        if row > 0 and board [row + direction][col] == ".":
-            moves.append((row + direction,col))
+        if row > 0 and board [row -1][col] == ".":
+            moves.append((row -1,col))
 
+            if row == 6 and board[row - 2][col] == ".":
+                moves.append((row- 2,col))
+
+        if row > 0 and col > 0:
+            if board[row - 1][col].islower():
+                moves.append((row -1,col -1))
+        if row > 0 and col < 7:
+            if board[row -1][col + 1].islower():
+                moves.append((row -1,col + 1))
+
+    elif piece == "p":
+        direction = 1
+
+        if row < 7 and board[row + 1][col] ==".":
+            moves.append((row + 1,col))
+
+            if row ==  1 and board[row +2][col]==".":
+                moves.append((row + 2,col))
+
+        if row < 7 and col > 0:
+            if board[row + 1][col].isupper():
+                moves.append((row + 1,col - 1))
+        if row < 7 and col < 7:
+            if board[row + 1][col + 1].isupper():
+                moves.append((row + 1,col + 1))
+
+    return moves
 def rook_moves(board,row,col):
     moves = []
 
@@ -101,3 +128,29 @@ def bishop_moves(board,row,col):
             break
 
     return moves
+
+def knight_moves(board,row,col):
+    moves=[]
+
+    positions =[
+        (-2,-1),(-2,1),
+        (2,-1),(2,1),
+        (-1,-2),(-1,2),
+        (1,-2),(1,2)
+    ]
+    for r,c in positions:
+        new_row = row + r
+        new_col=col + c
+
+        if new_row >=0 and new_row < 8 and new_col >= 0 and new_col <8:
+            if board[new_row][new_col] == ".":
+                moves.append((new_row,new_col))
+            elif board[new_row][new_col].isupper() != board[row][col].isupper():
+                moves.append((new_row,new_col))
+    return moves
+
+
+
+
+
+

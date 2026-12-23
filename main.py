@@ -50,8 +50,10 @@ while running:
 
             if selected == None:
                 piece = board.board[y][x]
-
-                if piece == "R" or piece =="r":
+                if piece =="P" or piece =="p":
+                    selected=(y,x)
+                    moves = pieces.pawn_moves(board.board,y,x)
+                elif piece == "R" or piece =="r":
                     selected =(y,x)
                     moves = pieces.rook_moves(board.board,y,x)
                 elif piece == "B" or piece == "b":
@@ -81,7 +83,7 @@ while running:
                 screen.blit(dark,(x,y))
 
             if(row,col)in moves:
-              pygame.draw.circle(screen,(0,200,0),(x + 40,y+40),10)
+              pygame.draw.circle(screen,(128,128,128),(x + 40,y+40),10)
 
 
             piece =board.board[row][col]
