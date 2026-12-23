@@ -56,11 +56,11 @@ while running:
             if selected == None:
                 piece = board.board[y][x]
                 if piece =="P" and turn =="white" or piece =="p" and turn =="black":
-                    selected=(y,x,turn)
+                    selected=(y,x)
                     moves = pieces.legal(board.board,y,x,turn)
                 elif piece == "R" and turn=="white" or piece =="r" and turn =="black":
-                    selected =(y,x,turn)
-                    moves = pieces.legal(board.board,y,x)
+                    selected =(y,x)
+                    moves = pieces.legal(board.board,y,x,turn)
                 elif piece == "B" and turn =="white" or piece == "b" and turn =="black":
                     selected =(y,x)
                     moves = pieces.legal(board.board,y,x,turn)

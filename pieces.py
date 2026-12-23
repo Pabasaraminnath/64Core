@@ -258,3 +258,24 @@ def legal(board,row,col,color):
        if not in_check(temp,color):
           legal.append(move)
     return legal
+
+def has_move(board,color):
+    for row in range(8):
+        for col in range(8):
+            piece = board[row][col]
+
+            if piece ==".":
+                continue
+            if color == "white" and piece.isupper():
+                moves = legal(board,row,col,color)
+
+                if len(moves)>0:
+                   return True
+            elif color == "black" and piece.islower():
+                moves = legal(board,row,col,color)
+
+                if len(moves)> 0:
+                    return True
+
+           
+    return False
