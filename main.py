@@ -113,39 +113,43 @@ while running:
                     moves =pieces.legal(board.board,y,x,turn)
             else:
 
-             if(y,x) in moves:
-                old_y,old_x = selected
-                piece = board.board[old_y][old_x]
+                if(y,x) in moves:
+                    old_y,old_x = selected
+                    piece = board.board[old_y][old_x]
 
-                board.board[y][x] = piece
-                board.board[old_y][old_x] ="."
+                    board.board[y][x] = piece
+                    board.board[old_y][old_x] ="."
 
-                if board.board[y][x]=="P" and y == 0 or board.board[y][x] == "p" and y == 7:
-                    promote = True
-                    pos = (y,x)
-                else:
-                    if turn =="white":
-                          turn="black"
+                    if board.board[y][x]=="P" and y == 0 or board.board[y][x] == "p" and y == 7:
+                        promote = True
+                        pos = (y,x)
                     else:
-                         turn ="white"
+                        if turn =="white":
+                            turn="black"
+                        else:
+                            turn ="white"
 
-                    if pieces.in_check(board.board,turn):
-                        if not pieces.has_move(board.board,turn):
-                            game_over = True
-                            message = turn + "is checkmate"
-                    else:
-                        if not pieces.has_move(board.board,turn):
-                            game_over = True
-                            message ="Stalemate"
-                    
+                        if pieces.in_check(board.board,turn):
+                            if not pieces.has_move(board.board,turn):
+                                game_over = True
+                                message = turn + "is checkmate"
+                        else:
+                            if not pieces.has_move(board.board,turn):
+                                game_over = True
+                                message ="Stalemate"
+                        
                     selected =None
                     moves =[]
-                    
+                else:
+                   piece = board.board[y][x]
+                   if piece != "." and (piece.isupper() and turn == "white" or piece.islower() and turn == "black"):
+                       selected = (y,x)
+                       moves = pieces.legal(board.board,y,x,turn)
+                   else:
+                       selected = None 
+                       moves = []
 
-                            
-
-
-
+            
     for row in range(8):
         for col in range(8):
             x = col*80
