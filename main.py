@@ -29,7 +29,7 @@ images={
        "p":"black_pawn"
 }
 
-for piece in pieces:
+for piece in images:
     images[piece]=pygame.image.load("png/"+ images[piece]+".png")
     images[piece]=pygame.transform.scale(images[piece],(70,70))
 
@@ -57,6 +57,9 @@ while running:
                 elif piece == "B" or piece == "b":
                     selected =(y,x)
                     moves = pieces.bishop_moves(board.board,y,x)
+                elif piece == "N" or piece == "n":
+                     selected =(y,x)
+                     moves = pieces.knight_moves(board.board,y,x)
             else:
                 if (y,x) in moves:
                     old_y,old_x = selected
@@ -90,3 +93,4 @@ while running:
     pygame.display.update() 
 
 pygame.quit()     
+
