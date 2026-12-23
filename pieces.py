@@ -87,7 +87,7 @@ def bishop_moves(board,row,col):
         else:
             if board[r][c].isupper() != board[row][col].isupper():
                 moves.append((r,c))
-                break
+            break
     for i in range(1,8):
         r = row - i
         c = col + i
@@ -213,7 +213,22 @@ def attacked(board,row,col,color):
                 if (row,col) in moves:
                     return True
     return False
-                    
 
+def find_king(board,color):
+    king ="K"                
+    if color == "black":
+        king = "k"
+    for r in range(8):
+        for c in range(8):
+            if board[r][c]== king:
+                return(r,c)
+
+def in_check(board,color):
+    row,col = find_king(board,color)
+
+    if color =="white":
+        return attacked(board,row,col,"white")
+    else:
+        return attacked(board,row,col,"black")
 
 

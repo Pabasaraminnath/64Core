@@ -67,17 +67,27 @@ while running:
                     selected = (y,x)
                     moves = pieces.queen_moves(board.board,y,x)
                 elif piece == "K" and turn=="white" or piece == "k" and turn=="black":
+                    selected = (y,x)
                     moves =pieces.king_moves(board.board,y,x)
             else:
                 if (y,x) in moves:
+                    old_y,old_x = selected
+
+                    temp=[row[:] for row in board.board]
+                    temp[y][x] = temp[old_y][old_x]
+                    temp[old_y][old_x] ="."
+
+                    if not pieces.in_check(temp,turn):
+                        board.board[y][x]=board.board[old_y][old_x]
+                        board.board[old_y][old_x]="."
+
                     if turn =="white":
                         turn="black"
                     else:
                         turn ="white"
-                    old_y,old_x = selected
+                    
 
-                    board.board[y][x]=board.board[old_y][old_x]
-                    board.board[old_y][old_x]="."
+                
                 selected = None
                 moves =[]   
 
