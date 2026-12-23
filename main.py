@@ -62,6 +62,9 @@ while running:
                 elif piece == "N" or piece == "n":
                      selected =(y,x)
                      moves = pieces.knight_moves(board.board,y,x)
+                elif piece == "Q" or piece == "q":
+                    selected = (y,x)
+                    moves = pieces.queen_moves(board.board,y,x)
             else:
                 if (y,x) in moves:
                     old_y,old_x = selected

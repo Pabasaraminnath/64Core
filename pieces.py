@@ -149,6 +149,11 @@ def knight_moves(board,row,col):
                 moves.append((new_row,new_col))
     return moves
 
+def queen_moves(board,row,col):
+    moves = rook_moves(board,row,col)
+    moves += bishop_moves(board,row,col)
+
+    return moves
 
 
 
