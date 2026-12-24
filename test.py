@@ -1,11 +1,8 @@
+import bot
 import board
 import pieces
 
-board.board[1][4] = "."
-board.board[0][4] = "k"
-board.board[3][4] = "r"
+moves = bot.get_moves(board.board, "white", [False] * 6, None)
 
-board.board[6][4] = "."
-
-print(pieces.in_check(board.board,"white"))
-print(pieces.in_check(board.board,"black"))
+print("Legal moves:", len(moves))
+print("Bot move:", bot.get_move(board.board, "white", [False] * 6, None))
