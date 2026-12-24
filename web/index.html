@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>64Core Chess</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="top">
+         <div>
+            <p class="small">A CHESS GAME</p>
+            <h1>64Core</h1>
+         </div>
+         <button id = "new">New game</button>
+        </header>
+        <section class ="game">
+            <div class ="left">
+                <div class ="player">
+                <div>
+                <strong>Black</strong>
+                <p id ="black">Waiting</p>
+            </div>
+            </div>
+           <div id ="board"></div>
+           <div class ="player">
+            <div>
+                <strong>white</strong>
+                <p id ="white">Your turn</p>
+            </div>
+           </div>
+            </div>
+        <aside class ="right">
+            <div class="status">
+                <p class="small">GAME STATUS</p>
+                <h2 id ="turn">White to move</h2>
+                <p id="info">Select a piece to see its moves</p>
+            </div>
+            <div class ="move_box">
+                <h3>Moves</h3>
+                <p id ="count">0 moves</p>
+                <div id ="moves">
+                    <p>No moves yet</p>
+                </div>
+            </div>
+            <div class = "buttons">
+                <button id="undo" disabled>Undo</button>
+                <button id ="flip">Flip board</button>
+            </div>
+        </aside>
+        </section>
+    </main>
+
+    <div id="promotion" class="modal hidden">
+        <div class="modal_box">
+            <h2>Choose a piece</h2>
+            <div id="choices"></div>
+        </div>
+    </div>
+    <div id ="over" class="modal hidden">
+        <div class="modal_box">
+            <h2 id="result">Game over</h2>
+            <p id ="reason"></p>
+            <button id ="again">Play again</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
