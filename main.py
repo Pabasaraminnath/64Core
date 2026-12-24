@@ -36,6 +36,7 @@ for piece in images:
 selected = None
 moves =[]
 turn ="white"
+positions = []
 half_moves = 0
 last_pawn = None
 white_king = False
@@ -63,6 +64,23 @@ selected_color = (255,255,0)
 
 running = True
 
+def get_position():
+    return(
+        tuple(tuple(row) for row in board.board),
+        turn,
+        white_king,
+        black_king,
+        white_left_rook,
+        white_right_rook,
+        black_left_rook,
+        black_right_rook,
+        last_pawn
+    )
+positions.append(get_position())
+
+if positions.count(get_position()) >=3:
+    game_over= True
+    message="Draw by threefold Repetition"
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -145,7 +163,7 @@ while running:
                     if piece.lower() == "p" or board.board[y][x] != ".":
                         half_moves = 0
                     else:
-                        half__moves +=1
+                        half_moves +=1
                     
                     if old_last_pawn != None:
                         if piece.lower() == "p" and old_x != x and board.board[y][x]==".":
@@ -212,18 +230,20 @@ while running:
                         else:
                             turn ="white"
 
+                        positions.append(get_position())
+
                     if half_moves >= 100:
                         print("Draw by 50 move rule")
 
-                        if pieces.in_check(board.board,turn):
-                            if not pieces.has_move(board.board,turn,last_pawn):
-                                game_over = True
-                                message = turn + "is checkmate"
-                        else:
-                            if not pieces.has_move(board.board,turn,last_pawn):
-                                game_over = True
-                                message ="Stalemate"
-                        
+                    if pieces.in_check(board.board,turn):
+                        if not pieces.has_move(board.board,turn,last_pawn):
+                            game_over = True
+                            message = turn + "is checkmate"
+                    else:
+                        if not pieces.has_move(board.board,turn,last_pawn):
+                            game_over = True
+                            message ="Stalemate"
+                    
                     selected =None
                     moves =[]
                 else:
@@ -275,4 +295,3 @@ while running:
     pygame.display.update() 
 
 pygame.quit()     
-
