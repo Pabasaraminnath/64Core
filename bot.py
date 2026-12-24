@@ -24,9 +24,42 @@ def get_moves(board,color,rights,last_pawn):
                 moves.append((row,col,move[0],move[1]))
     return moves
 
+def get_value(piece):
+    values={
+        "p": 1,
+        "n": 3,
+        "b":3,
+        "r":5,
+        "q":9,
+        "k":100
+    }
+    return values[piece.lower()]
+
+def get_score(board,move):
+    row,col,new_row,new_col=move
+
+    piece=board[new_row][new_col]
+    if piece == ".":
+        return 0
+    return get_value(piece)
+
 def get_move(board,color,rights,last_pawn):
     moves = get_moves(board,color,rights,last_pawn)
 
     if len(moves) == 0:
         return None
+
+    best =[]
+    high = -1
+
+    for move in moves:
+        score = get_score(board,move)
+
+        if score > high:
+            high = score
+            best =[move]
+        elif score == high:
+            best.append(move)
+            
+
     return random.choice(moves)
