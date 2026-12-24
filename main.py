@@ -243,6 +243,9 @@ while running:
                         if not pieces.has_move(board.board,turn,last_pawn):
                             game_over = True
                             message ="Stalemate"
+                    if pieces.insufficient(board.board):
+                        game_over =True
+                        message="Draw by insufficient material"
                     
                     selected =None
                     moves =[]

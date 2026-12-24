@@ -321,3 +321,30 @@ def has_move(board,color,last_pawn =None):
 
            
     return False
+
+def insufficient(board):
+    pieces =[]
+
+    for row in board:
+        for piece in row:
+            if piece != "."and piece.lower() !="k":
+                pieces.append(piece.lower())
+
+        if len(pieces) == 0:
+            return True
+        if len(pieces) ==1:
+            if piece[0] =="b" or pieces[0] =="n":
+                return True
+        return False
+
+
+
+
+
+
+
+
+
+
+
+        
