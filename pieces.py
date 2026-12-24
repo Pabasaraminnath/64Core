@@ -190,38 +190,45 @@ def attacked(board,row,col,color):
         for c in range(8):
             piece=board[r][c]
 
+            if piece==".":
+                continue
+
             if color == "white" and piece.islower():
                 if piece =="p":
                     moves = [(r + 1, c - 1), (r + 1, c + 1)]
-                elif piece =="r":
-                    moves=rook_moves(board,r,c)
-                elif piece =="b":
-                    moves=bishop_moves(board,r,c)
-                elif piece =="n":
-                    moves=knight_moves(board,r,c)
-                elif piece =="q":
-                    moves= queen_moves(board,r,c)
-                elif piece =="k":
-                    moves = king_moves(board,r,c)
+                else:
+                    moves =[]
+                    if piece =="r":
+                        moves=rook_moves(board,r,c)
+                    if piece =="b":
+                        moves=bishop_moves(board,r,c)
+                    if piece =="n":
+                        moves=knight_moves(board,r,c)
+                    if piece =="q":
+                        moves= queen_moves(board,r,c)
+                    if piece =="k":
+                        moves = king_moves(board,r,c)
 
-                if(row,col) in moves:
-                    return True
+               
             elif color =="black" and piece.isupper():
                 if piece=="P":
                     moves = [(r - 1, c - 1), (r - 1, c + 1)]
-                elif piece=="R":
-                    moves=rook_moves(board,r,c)
-                elif piece=="B":
-                    moves =bishop_moves(board,r,c)
-                elif piece=="N":
-                    moves =knight_moves(board,r,c)
-                elif piece=="Q":
-                    moves = queen_moves(board,r,c)
-                elif piece=="K":
-                    moves = king_moves(board,r,c)
-
-                if (row,col) in moves:
-                    return True
+                else:
+                    moves =[]
+                    if piece=="R":
+                        moves=rook_moves(board,r,c)
+                    if piece=="B":
+                        moves =bishop_moves(board,r,c)
+                    if piece=="N":
+                        moves =knight_moves(board,r,c)
+                    if piece=="Q":
+                        moves = queen_moves(board,r,c)
+                    if piece=="K":
+                        moves = king_moves(board,r,c)
+            else:
+                continue
+            if (row,col) in moves:
+                return True
     return False
 
 def find_king(board,color):
@@ -336,6 +343,7 @@ def insufficient(board):
             if piece[0] =="b" or pieces[0] =="n":
                 return True
         return False
+
 
 
 

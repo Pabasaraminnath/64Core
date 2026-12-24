@@ -35,13 +35,30 @@ def get_value(piece):
     }
     return values[piece.lower()]
 
-def get_score(board,move):
+def get_score(board,move,color):
     row,col,new_row,new_col=move
+    score=0
+    piece=board[row][col]
+    captured = board[new_row][new_col]
 
-    piece=board[new_row][new_col]
-    if piece == ".":
-        return 0
-    return get_value(piece)
+    if captured != ".":
+        score += get_value(captured)
+
+    new_board=copy_board(board)
+    new_board[new_row][new_col] = piece
+    new_board[row][col] ="."
+
+    if color =="white":
+        enemy ="black"
+    else:
+        enemy ="white"
+   
+    if pieces.attacked(new_board,new_row,new_col,color):
+       score -= get_value(piece)
+
+    return score
+
+   
 
 def get_move(board,color,rights,last_pawn):
     moves = get_moves(board,color,rights,last_pawn)
@@ -53,13 +70,20 @@ def get_move(board,color,rights,last_pawn):
     high = -1
 
     for move in moves:
-        score = get_score(board,move)
+        score = get_score(board,move,color)
 
         if score > high:
             high = score
             best =[move]
         elif score == high:
             best.append(move)
-            
 
-    return random.choice(moves)
+
+    return random.choice(best)
+
+def copy_board(board):
+    new_board=[]
+    for row in board:
+        new_board.append(row.copy())
+
+    return new_board
