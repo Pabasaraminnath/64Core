@@ -36,6 +36,7 @@ for piece in images:
 selected = None
 moves =[]
 turn ="white"
+half_moves = 0
 last_pawn = None
 white_king = False
 black_king = False
@@ -140,6 +141,11 @@ while running:
                     old_y,old_x = selected
                     old_last_pawn = last_pawn
                     piece = board.board[old_y][old_x]
+
+                    if piece.lower() == "p" or board.board[y][x] != ".":
+                        half_moves = 0
+                    else:
+                        half__moves +=1
                     
                     if old_last_pawn != None:
                         if piece.lower() == "p" and old_x != x and board.board[y][x]==".":
@@ -205,6 +211,9 @@ while running:
                             turn="black"
                         else:
                             turn ="white"
+
+                    if half_moves >= 100:
+                        print("Draw by 50 move rule")
 
                         if pieces.in_check(board.board,turn):
                             if not pieces.has_move(board.board,turn,last_pawn):
