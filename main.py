@@ -92,11 +92,11 @@ while running:
                             turn ="white"
 
                         if pieces.in_check(board.board,turn):
-                            if not pieces.has_move(board.board,turn):
+                            if not pieces.has_move(board.board,turn,last_pawn):
                                 game_over = True
                                 message = turn + "is checkmate"
                         else:
-                            if not pieces.has_move(board.board,turn):
+                            if not pieces.has_move(board.board,turn,last_pawn):
                                 game_over = True
                                 message = "Stalemate"
 
@@ -140,9 +140,10 @@ while running:
                     old_y,old_x = selected
                     old_last_pawn = last_pawn
                     piece = board.board[old_y][old_x]
-                if old_last_pawn != None:
-                    if piece.lower() == "p" and old_x != x and board.board[y][x]==".":
-                         board.board[old_last_pawn[0]][old_last_pawn[1]] ="."
+                    
+                    if old_last_pawn != None:
+                        if piece.lower() == "p" and old_x != x and board.board[y][x]==".":
+                                board.board[old_last_pawn[0]][old_last_pawn[1]] ="."
 
                     last_pawn = None
 
@@ -206,11 +207,11 @@ while running:
                             turn ="white"
 
                         if pieces.in_check(board.board,turn):
-                            if not pieces.has_move(board.board,turn):
+                            if not pieces.has_move(board.board,turn,last_pawn):
                                 game_over = True
                                 message = turn + "is checkmate"
                         else:
-                            if not pieces.has_move(board.board,turn):
+                            if not pieces.has_move(board.board,turn,last_pawn):
                                 game_over = True
                                 message ="Stalemate"
                         
@@ -220,7 +221,7 @@ while running:
                    piece = board.board[y][x]
                    if piece != "." and (piece.isupper() and turn == "white" or piece.islower() and turn == "black"):
                        selected = (y,x)
-                       moves = pieces.legal(board.board,y,x,turn,last_pawn)
+                       moves = pieces.legal(board.board,y,x,turn,last_pawn,rights)
                    else:
                        selected = None 
                        moves = []

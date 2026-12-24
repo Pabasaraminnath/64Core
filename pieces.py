@@ -40,6 +40,7 @@ def pawn_moves(board,row,col,last_pawn = None):
         if row < 7 and col < 7:
             if board[row + 1][col + 1].isupper():
                 moves.append((row + 1,col + 1))
+
         if row == 4 and last_pawn != None:
             if last_pawn[0] == row and abs(last_pawn[1] - col) == 1:
                 if board[last_pawn[0]][last_pawn[1]]=="P":
@@ -287,6 +288,12 @@ def legal(board,row,col,color,rights=None,last_pawn = None):
     for move in moves:
        new_y,new_x = move
        temp = [row[:] for row in board]
+
+       if piece.lower() == "p" and last_pawn !=None:
+           if new_x != col and board[new_y][new_x] ==".":
+               if new_y == last_pawn[0] -1 or new_y ==last_pawn[0]+1:
+                   if new_x ==last_pawn[1]:
+                       temp[last_pawn[0]][last_pawn[1]] ="."
        temp[new_y][new_x]=piece
        temp[row][col] ="."
 
@@ -294,7 +301,7 @@ def legal(board,row,col,color,rights=None,last_pawn = None):
           legal.append(move)
     return legal
 
-def has_move(board,color):
+def has_move(board,color,last_pawn =None):
     for row in range(8):
         for col in range(8):
             piece = board[row][col]
@@ -302,12 +309,12 @@ def has_move(board,color):
             if piece ==".":
                 continue
             if color == "white" and piece.isupper():
-                moves = legal(board,row,col,color)
+                moves = legal(board,row,col,color,None,last_pawn)
 
                 if len(moves)>0:
                    return True
             elif color == "black" and piece.islower():
-                moves = legal(board,row,col,color)
+                moves = legal(board,row,col,color,None,last_pawn)
 
                 if len(moves)> 0:
                     return True
