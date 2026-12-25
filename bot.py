@@ -52,13 +52,76 @@ def get_score(board,move,color):
         enemy ="white"
    
     if pieces.attacked(new_board,new_row,new_col,color):
-       score -= get_value(piece)
+       if not pieces.attacked(new_board,new_row,new_col,enemy):
+         score -= get_value(piece)
+
+    if new_row in [3,4] and new_col in [3,4]:
+        score += 1
+
+    if piece.lower() =="n" or piece.lower() =="b":
+        if color == "white" and row == 7:
+            score += 1
+        elif color =="black" and row == 0:
+            score += 1
+    if piece.lower() =="k" and abs(col - new_col) == 2:
+        score += 3
 
     if not pieces.has_move(new_board,enemy):
         if pieces.in_check(new_board,enemy):
             score += 1000
 
     return score
+
+def minimax(board,color,rights,last_pawn,depth):
+    if depth == 0:
+        score = 0
+
+        for row in range(8):
+            for col in range(8):
+                piece = board[row][col]
+
+                if piece != ".":
+                    if  piece.isupper():
+                        score += get_value(piece)
+                    else:
+                        score += get_value(piece)
+        return score
+    
+    moves = get_moves(board,color,rights,last_pawn)
+
+    if len(moves) == 0:
+        if pieces.in_check(board,color):
+            if color =="white":
+                return -10000
+            return 1000
+        return 0
+    if color == "white":
+        high =- 999
+    else:
+        high = -999
+
+
+    for move in moves:
+        new_board=make_move(board,move)
+        new_rights =update_rights(board,move,rights)
+        new_last =get_last(board,move)
+
+        if color == "white":
+            enemy ="black"
+        else:
+            enemy ="white"
+
+        
+        score = minimax(new_board,enemy,new_rights,new_last,depth -1)
+
+        if color =="white":
+            if score > high:
+                high = score
+        else:
+            if score > high:
+                high = score
+
+    return high
 
 def get_replay(board,color,rights,last_pawn):
     if color =="white":
