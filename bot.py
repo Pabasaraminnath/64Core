@@ -72,7 +72,7 @@ def get_score(board,move,color):
 
     return score
 
-def minimax(board,color,rights,last_pawn,depth):
+def minimax(board,color,rights,last_pawn,depth,alpha,beta):
     if depth == 0:
         score = 0
 
@@ -97,6 +97,20 @@ def minimax(board,color,rights,last_pawn,depth):
         return 0
     if color == "white":
         high =- 999
+
+        for move in moves:
+            new_board = make_move(board,move)
+            new_rights=update_rights(board,move,rights)
+            new_last =get_last(board,move)
+
+            score = minimax(new_board,"black",new_rights,new_last,depth -1,alpha,beta)
+
+            if score > high:
+                high = score
+            if high > alpha:
+                alpha = high
+            if beta <= alpha:
+                break
     else:
         high = -999
 
@@ -106,20 +120,15 @@ def minimax(board,color,rights,last_pawn,depth):
         new_rights =update_rights(board,move,rights)
         new_last =get_last(board,move)
 
-        if color == "white":
-            enemy ="black"
-        else:
-            enemy ="white"
+        score = minimax(new_board,"white",new_rights,new_last,depth -1,alpha,beta)
 
-        
-        score = minimax(new_board,enemy,new_rights,new_last,depth -1)
-
-        if color =="white":
-            if score > high:
-                high = score
-        else:
-            if score > high:
-                high = score
+        if score > high:
+            high = score
+    
+        if score > beta:
+            beta = high
+        if beta <= alpha:
+            break
 
     return high
 
@@ -176,13 +185,9 @@ def get_move(board,color,rights,last_pawn):
     if len(moves) == 0:
         return None
 
-    if color =="white":
-        enemy ="black"
-    else:
-        enemy ="white"
 
     best =[]
-    high = -999
+    high = -9999
 
     for move in moves:
         
@@ -191,16 +196,17 @@ def get_move(board,color,rights,last_pawn):
         new_rights = update_rights(board,move,rights)
         new_last=get_last(board,move)
 
-        if not pieces.has_move(new_board,enemy):
-            if pieces.in_check(new_board,enemy):
-               return move
+        if color =="white":
+            enemy ="black"
+        else:
+            enemy="white"
+        score = minimax(new_board,enemy,new_rights,new_last,2,-9999,9999)
 
-        reply=get_replay(new_board,color,new_rights,new_last)
-        score=get_score(board,move,color) - reply
-
+        if color =="black":
+            score = -score
         if score > high:
             high = score
-            best =[move]
+            best = [move]
         elif score == high:
             best.append(move)
 
