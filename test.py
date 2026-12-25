@@ -1,6 +1,5 @@
 import bot
 import board
-import pieces
 
 moves = bot.get_moves(board.board, "white", [False] * 6, None)
 

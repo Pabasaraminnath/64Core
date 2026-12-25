@@ -58,6 +58,25 @@ def get_score(board,move,color):
 
     return score
 
+def get_replay(board,color,rights,last_pawn):
+    if color =="white":
+        enemy ="black"
+    else:
+        enemy ="white"
+    moves = get_moves(board,enemy,rights,last_pawn)
+
+    if len(moves) ==0:
+        return 0
+    high =0
+
+    for move in moves:
+       score=get_score(board,move,enemy)
+
+       if score > high:
+           high = score
+
+    return high
+
    
 
 def get_move(board,color,rights,last_pawn):
@@ -70,7 +89,19 @@ def get_move(board,color,rights,last_pawn):
     high = -1
 
     for move in moves:
-        score = get_score(board,move,color)
+        new_board = copy_board(board)
+
+        row,col,new_row,new_col=move
+        new_board[new_row][new_col]=new_board[row][col]
+        new_board[row][col] ="."
+
+        if color =="white":
+            enemy="black"
+        else:
+            enemy="white"
+
+        reply=get_replay(new_board,color,rights,last_pawn)
+        score=get_score(board,move,color) - reply
 
         if score > high:
             high = score
