@@ -89,6 +89,16 @@ def minimax(board,color,rights,last_pawn,depth,alpha,beta):
     
     moves = get_moves(board,color,rights,last_pawn)
 
+    captures =[]
+    other =[]
+
+    for move in moves:
+        if board[move[2]][move[3]] != ".":
+            captures.append(move)
+        else:
+            other.append(move)
+    moves = captures + other
+
     if len(moves) == 0:
         if pieces.in_check(board,color):
             if color =="white":
