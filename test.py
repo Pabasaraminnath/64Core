@@ -1,10 +1,18 @@
 import bot
-import board
 
-move = (6, 4, 4, 4)
+test_board = [
+    ["k", ".", ".", ".", ".", ".", ".", "."],
+    [".", ".", "Q", ".", ".", ".", ".", "."],
+    [".", ".", "K", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", "."]
+]
 
-print("Pawn move:", bot.get_last(board.board, move))
+rights = [True] * 6
 
-move = (7, 1, 5, 0)
+move = bot.get_move(test_board, "white", rights, None)
 
-print("Knight move:", bot.get_last(board.board, move))
+print("Bot move:", move)

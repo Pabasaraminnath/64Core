@@ -54,6 +54,10 @@ def get_score(board,move,color):
     if pieces.attacked(new_board,new_row,new_col,color):
        score -= get_value(piece)
 
+    if not pieces.has_move(new_board,enemy):
+        if pieces.in_check(new_board,enemy):
+            score += 1000
+
     return score
 
 def get_replay(board,color,rights,last_pawn):
@@ -64,6 +68,8 @@ def get_replay(board,color,rights,last_pawn):
     moves = get_moves(board,enemy,rights,last_pawn)
 
     if len(moves) ==0:
+        if pieces.in_check(board,enemy):
+            return 1000
         return 0
     high = -999
 
@@ -74,9 +80,9 @@ def get_replay(board,color,rights,last_pawn):
        new_last=get_last(board,move)
 
        if color =="white":
-           next_moves=get_moves(new_board,"white",rights,new_last)
+           next_moves=get_moves(new_board,"white",new_rights,new_last)
        else:
-           next_moves = get_moves(new_board,"black",rights,new_last)
+           next_moves = get_moves(new_board,"black",new_rights,new_last)
 
        high_next =-999
        for next_move in next_moves:
