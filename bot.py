@@ -44,9 +44,7 @@ def get_score(board,move,color):
     if captured != ".":
         score += get_value(captured)
 
-    new_board=copy_board(board)
-    new_board[new_row][new_col] = piece
-    new_board[row][col] ="."
+    new_board = make_move(board,move)
 
     if color =="white":
         enemy ="black"
@@ -151,9 +149,47 @@ def make_move(board,move):
             new_board[new_row][7] ="."
         else:
             new_board[new_row][3]=new_board[new_row][0]
-            new_board[new_row[0]] ="."
+            new_board[new_row][0] ="."
 
     return new_board 
+
+def update_rights(board,move,rights):
+    row,col,new_row,new_col = move
+    rights = rights.copy()
+
+    piece=board[row][col]
+
+    if piece =="K":
+        rights[0] =True
+    elif piece =="k":
+        rights[1] =True
+
+    if piece =="R" and row ==7:
+        if col == 0:
+            rights[2] = True
+        elif col ==7:
+            rights[3] =True
+    elif piece =="r" and row ==0:
+        if col ==0:
+            rights[4] =True
+        elif col == 7:
+            rights[5] =True
+
+    captured=board[new_row][new_col]
+
+    if captured == "R" and new_row == 7:
+        if new_col ==0:
+            rights[2] =True
+        elif new_col==7:
+            rights[3] =True
+
+    elif captured =="r" and new_row == 0:
+        if new_col==0:
+            rights[4] = True
+        elif new_col ==7:
+            rights[5] = True
+
+    return rights
 
 
     
