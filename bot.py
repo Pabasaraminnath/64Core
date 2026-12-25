@@ -135,3 +135,24 @@ def copy_board(board):
         new_board.append(row.copy())
 
     return new_board    
+
+def make_move(board,move):
+    row,col,new_row,new_col = move
+    new_board = copy_board(board)
+
+    piece = new_board[row][col]
+    new_board[new_row][new_col] = piece
+    new_board[row][col] ="."
+
+    if piece.lower() =="p" and col != new_col:
+        if board[new_row][new_col] == ".":
+            new_board[row][new_col] ="."
+
+    if piece == "P" and new_row==0:
+        new_board[new_row][new_col]="Q"
+    elif piece =="p" and new_row ==7:
+        new_board[new_row][new_col] ="q"
+
+    return new_board
+
+    
