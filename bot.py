@@ -108,6 +108,11 @@ def get_move(board,color,rights,last_pawn):
     if len(moves) == 0:
         return None
 
+    if color =="white":
+        enemy ="black"
+    else:
+        enemy ="white"
+
     best =[]
     high = -999
 
@@ -117,6 +122,10 @@ def get_move(board,color,rights,last_pawn):
         new_board=make_move(board,move)
         new_rights = update_rights(board,move,rights)
         new_last=get_last(board,move)
+
+        if not pieces.has_move(new_board,enemy):
+            if pieces.in_check(new_board,enemy):
+               return move
 
         reply=get_replay(new_board,color,new_rights,new_last)
         score=get_score(board,move,color) - reply
