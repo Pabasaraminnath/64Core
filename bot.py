@@ -71,11 +71,7 @@ def get_replay(board,color,rights,last_pawn):
 
     for move in moves:
        score=get_score(board,move,enemy)
-       row,col,new_row,new_col=move
-       new_board = copy_board(board)
-       new_board[new_row][new_col] = new_board[row][col]
-       new_board[row][col]="."
-
+       new_board = make_move(board,move)
        if color =="white":
            next_moves=get_moves(new_board,"white",rights,last_pawn)
        else:
@@ -111,11 +107,7 @@ def get_move(board,color,rights,last_pawn):
     for move in moves:
         new_board = copy_board(board)
 
-        row,col,new_row,new_col=move
-        new_board[new_row][new_col]=new_board[row][col]
-        new_board[row][col] ="."
-
-      
+        new_board=make_move(board,move)
 
         reply=get_replay(new_board,color,rights,last_pawn)
         score=get_score(board,move,color) - reply
@@ -153,6 +145,15 @@ def make_move(board,move):
     elif piece =="p" and new_row ==7:
         new_board[new_row][new_col] ="q"
 
-    return new_board
+    if piece.lower()=="k" and abs(col - new_col) == 2:
+        if new_col > col:
+            new_board[new_row][5] = new_board[new_row][7]
+            new_board[new_row][7] ="."
+        else:
+            new_board[new_row][3]=new_board[new_row][0]
+            new_board[new_row[0]] ="."
+
+    return new_board 
+
 
     

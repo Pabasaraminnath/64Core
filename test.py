@@ -4,12 +4,14 @@ import bot
 
 test_board = [["." for col in range(8)] for row in range(8)]
 
-test_board[3][4] = "P"
-test_board[3][5] = "p"
+test_board[7][4] = "K"
+test_board[7][7] = "R"
 
-move = (3, 4, 2, 5)
+move = (7, 4, 7, 6)
 
 new_board = bot.make_move(test_board, move)
 
-print("White pawn:", new_board[2][5])
-print("Captured pawn:", new_board[3][5])
+print("King:", new_board[7][6])
+print("Rook:", new_board[7][5])
+print("Old rook position:", new_board[7][7])
+
