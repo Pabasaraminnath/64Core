@@ -79,6 +79,10 @@ def get_replay(board,color,rights,last_pawn):
        new_rights = update_rights(board,move,rights)
        new_last=get_last(board,move)
 
+       if not pieces.has_move(new_board,color):
+           if pieces.in_check(new_board,color):
+               return 1000
+
        if color =="white":
            next_moves=get_moves(new_board,"white",new_rights,new_last)
        else:
@@ -96,6 +100,7 @@ def get_replay(board,color,rights,last_pawn):
        if score > high:
            high = score
        
+
        
 
     return high
