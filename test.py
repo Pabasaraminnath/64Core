@@ -1,7 +1,10 @@
 import bot
 import board
 
-moves = bot.get_moves(board.board, "white", [False] * 6, None)
+move = (6, 4, 4, 4)
 
-print("Legal moves:", len(moves))
-print("Bot move:", bot.get_move(board.board, "white", [False] * 6, None))
+print("Pawn move:", bot.get_last(board.board, move))
+
+move = (7, 1, 5, 0)
+
+print("Knight move:", bot.get_last(board.board, move))

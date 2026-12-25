@@ -70,10 +70,13 @@ def get_replay(board,color,rights,last_pawn):
     for move in moves:
        score=get_score(board,move,enemy)
        new_board = make_move(board,move)
+       new_rights = update_rights(board,move,rights)
+       new_last=get_last(board,move)
+
        if color =="white":
-           next_moves=get_moves(new_board,"white",rights,last_pawn)
+           next_moves=get_moves(new_board,"white",rights,new_last)
        else:
-           next_moves = get_moves(new_board,"black",rights,last_pawn)
+           next_moves = get_moves(new_board,"black",rights,new_last)
 
        high_next =-999
        for next_move in next_moves:
@@ -103,11 +106,13 @@ def get_move(board,color,rights,last_pawn):
     high = -999
 
     for move in moves:
-        new_board = copy_board(board)
+        
 
         new_board=make_move(board,move)
+        new_rights = update_rights(board,move,rights)
+        new_last=get_last(board,move)
 
-        reply=get_replay(new_board,color,rights,last_pawn)
+        reply=get_replay(new_board,color,new_rights,new_last)
         score=get_score(board,move,color) - reply
 
         if score > high:
@@ -191,5 +196,13 @@ def update_rights(board,move,rights):
 
     return rights
 
+def get_last(board,move):
+    row,col,new_row,new_col =move
+    piece = board[row][col]
 
-    
+    if piece.lower() == "p" and abs(row - new_row) == 2:
+        return(new_row,new_col)
+
+    return None 
+
+
