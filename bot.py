@@ -79,20 +79,26 @@ def evaluate(board):
         for col in range(8):
             piece=board[row][col]
 
-            if piece != ".":
-                if piece.isupper():
-                    score += get_value(piece)
-                else:
-                    score -= get_value(piece)
+            if piece == ".":
+                continue
+            if piece.isupper():
+                score += get_value(piece)
+            else:
+                score -= get_value(piece)
 
-                if(row,col) in [(3,3),(3,4),(4,3),(4,4)]:
-                    if piece.lower()in["P","n","b"]:
-                        if piece.isupper():
-                            score += 1
-                        else:
-                            score -= 1
+            if(row,col) in [(3,3),(3,4),(4,3),(4,4)]:
+                if piece.lower()in["P","n","b"]:
+                    if piece.isupper():
+                        score += 1
+                    else:
+                        score -= 1
+            if piece.lower() in ["n","b"]:
+                if piece.isupper() and row !=7:
+                    score += 1
+                elif piece.islower() and row != 0:
+                    score -= 1
 
-        return score
+    return score
 
 def minimax(board,color,rights,last_pawn,depth,alpha,beta):
     if depth == 0:
