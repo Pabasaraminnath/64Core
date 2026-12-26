@@ -151,16 +151,14 @@ def minimax(board,color,rights,last_pawn,depth,alpha,beta):
     moves += other
 
 
-    
-
     if len(moves) == 0:
         if pieces.in_check(board,color):
             if color =="white":
                 return -10000
-            return 1000
+            return 10000
         return 0
     if color == "white":
-        high =- 999
+        high =- 99999
 
         for move in moves:
             new_board = make_move(board,move)
@@ -176,7 +174,7 @@ def minimax(board,color,rights,last_pawn,depth,alpha,beta):
             if beta <= alpha:
                 break
     else:
-        high = -999
+        high = 99999
 
 
     for move in moves:
@@ -186,10 +184,10 @@ def minimax(board,color,rights,last_pawn,depth,alpha,beta):
 
         score = minimax(new_board,"white",new_rights,new_last,depth -1,alpha,beta)
 
-        if score > high:
+        if score < high:
             high = score
     
-        if score > beta:
+        if score < beta:
             beta = high
         if beta <= alpha:
             break
@@ -264,7 +262,7 @@ def get_move(board,color,rights,last_pawn):
             enemy ="black"
         else:
             enemy="white"
-        score = minimax(new_board,enemy,new_rights,new_last,2,-9999,9999)
+        score = minimax(new_board,enemy,new_rights,new_last,3,-9999,9999)
 
         if color =="black":
             score = -score
