@@ -74,6 +74,8 @@ def get_score(board,move,color):
 
 def evaluate(board):
     score = 0
+    white_castled = False
+    black_castled =False
 
     for row in range(8):
         for col in range(8):
@@ -81,13 +83,20 @@ def evaluate(board):
 
             if piece == ".":
                 continue
+
+            if piece =="K" and col ==6 and row == 7:
+                white_castled = True
+
+            if piece =="k" and col == 6 and row ==0:
+                black_castled = True
+
             if piece.isupper():
                 score += get_value(piece)
             else:
                 score -= get_value(piece)
 
             if(row,col) in [(3,3),(3,4),(4,3),(4,4)]:
-                if piece.lower()in["P","n","b"]:
+                if piece.lower()in["p","n","b"]:
                     if piece.isupper():
                         score += 1
                     else:
@@ -98,13 +107,18 @@ def evaluate(board):
                 elif piece.islower() and row != 0:
                     score -= 1
 
-            white_king = pieces.find_king(board,"white")
-            black_king = pieces.find_king(board,"black")
+    white_king = pieces.find_king(board,"white")
+    black_king = pieces.find_king(board,"black")
 
-            if white_king and pieces.attacked(board,white_king[0],white_king[1],"white"):
-                score -= 5
-            if black_king and pieces.attacked(board,black_king[0],black_king[1],"black"):
-                score += 5
+    if white_king and pieces.attacked(board,white_king[0],white_king[1],"white"):
+        score -= 5
+    if black_king and pieces.attacked(board,black_king[0],black_king[1],"black"):
+        score += 5
+
+    if white_castled:
+        score += 5
+    if black_castled:
+        score -=5
     return score
 
 def minimax(board,color,rights,last_pawn,depth,alpha,beta):
