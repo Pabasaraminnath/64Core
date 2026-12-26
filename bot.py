@@ -88,8 +88,6 @@ def pawn_score(board):
         if white > 1:
             score -= 1
 
-        if white > 1:
-            score -= 1
 
         if black > 1:
             score += 1
@@ -139,7 +137,7 @@ def passed_pawn(board):
     return score
 
 def mobility(board):
-    white_moves =len(get_move(board,"white",None,None))
+    white_moves =len(get_moves(board,"white",None,None))
     black_moves = len(get_moves(board,"black",None,None))
 
     return (white_moves - black_moves) * 0.1
@@ -152,29 +150,38 @@ def rook_score(board):
         black_pawn =False
 
         for row in range(8):
-            white_pawn = False
-            black_pawn = False
+            if board[row][col] =="P":
+                white_pawn = True
+            elif board[row][col] =="p":
+                black_pawn=True
 
-            for row in range(8):
-                if board[row][col] =="P":
-                    white_pawn = True
-                elif board[row][col] =="p":
-                    black_pawn=True
+        for row in range(8):
+            piece =board[row][col]
 
-            for row in range(8):
-                piece =board[row][col]
+            if piece =="R":
+                if not white_pawn and not black_pawn:
+                    score += 2
+                elif not white_pawn:
+                    score += 1
 
-                if piece =="R":
-                    if not white_pawn and not black_pawn:
-                        score += 2
-                    elif not white_pawn:
-                        score += 1
+            elif piece =='r':
+                if not white_pawn and not black_pawn:
+                    score -=2
+                elif not black_pawn:
+                    score -= 1
+    return score
 
-                elif piece =='r':
-                    if not white_pawn and not black_pawn:
-                        score -=2
-                    elif not black_pawn:
-                        score -= 1
+def rook_rank(board):
+    score = 0
+
+    for row in range(8):
+        for col in range(8):
+            piece = board[row][col]
+
+            if piece =="R" and row == 1:
+                score += 2
+            elif piece =="r" and row ==6:
+                score -= 2
     return score
                         
 def evaluate(board):
@@ -227,8 +234,8 @@ def evaluate(board):
 
     score += pawn_score(board)
     score += passed_pawn(board)
-    score += mobility(board)
     score += rook_score(board)
+    score += rook_rank(board)
     return score
 
 def minimax(board,color,rights,last_pawn,depth,alpha,beta):
@@ -251,7 +258,12 @@ def minimax(board,color,rights,last_pawn,depth,alpha,beta):
        if captured != ".":
            captures.append((get_value(captured),move))
        else:
-           other.append(move)
+           new_board = make_move(board,move)
+
+           if pieces.in_check(new_board,"black" if color == "white" else "white"):
+               captures.append((2,move))
+           else:
+               other.append(move)
 
     for i in range(len(captures)):
         for j in range(i + 1,len(captures)):
