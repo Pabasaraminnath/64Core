@@ -249,7 +249,13 @@ def get_move(board,color,rights,last_pawn):
 
 
     best =[]
-    high = -9999
+    if color == "white":
+        high = -9999
+    else:
+        high = 9999
+
+    alpha = -9999
+    beta = 9999
 
     for move in moves:
         
@@ -264,13 +270,25 @@ def get_move(board,color,rights,last_pawn):
             enemy="white"
         score = minimax(new_board,enemy,new_rights,new_last,3,-9999,9999)
 
-        if color =="black":
-            score = -score
-        if score > high:
-            high = score
-            best = [move]
-        elif score == high:
-            best.append(move)
+        if color =="white":
+            
+            if score > high:
+                high = score
+                best = [move]
+            elif score == high:
+                best.append(move)
+
+            if high > alpha:
+                alpha = high
+        else:
+            if score < high:
+                high = score
+                best =[move]
+            elif score == high:
+                best.append(move)
+
+            if high < beta:
+                beta = high
 
 
     return random.choice(best)
