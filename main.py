@@ -57,6 +57,7 @@ rights =[
 ]
 game_over = False
 game_mode = None
+difficulty = None
 promote = False
 pos = None
 choices =["Q","R","B","N"]
@@ -100,6 +101,21 @@ def draw_menu():
     screen.blit(pvp,(175,265))
     screen.blit(bot,(190,365))
 
+def draw_difficulty():
+    screen.fill((40,40,40))
+
+    title = mode_font.render("Choose Difficulty",True,(255,255,255))
+    screen.blit(title,(165,140))
+
+    levels =["Easy","Medium","Hard"]
+
+    for i,level in enumerate(levels):
+        rect = pygame.Rect(170,230 + i * 90,300,65)
+        pygame.draw.rect(screen,(80,80,80),rect)
+
+        text = mode_font.render(level,True,(255,255,255))
+        screen.blit(text,(260,245 + i * 90))
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -107,13 +123,6 @@ while running:
 
         if event.type== pygame.MOUSEBUTTONDOWN:
 
-            if game_mode == None:
-                if pygame.Rect(150,250,340,65).collidepoint(event.pos):
-                    game_mode ="pvp"
-                elif pygame.Rect(150,350,340,65).collidepoint(event.pos):
-                    game_mode = "bot"
-                continue
-            
             if game_over:
                 continue
 
@@ -156,6 +165,22 @@ while running:
                         moves = []
                         break
                 continue
+            if game_mode == None:
+                if pygame.Rect(150, 250, 340, 65).collidepoint(event.pos):
+                    game_mode = "pvp"
+                elif pygame.Rect(150, 350, 340, 65).collidepoint(event.pos):
+                    game_mode = "bot"
+
+            elif game_mode == "bot" and difficulty == None:
+                levels = ["easy", "medium", "hard"]
+
+                for i, level in enumerate(levels):
+                    rect = pygame.Rect(170, 230 + i * 90, 300, 65)
+
+                    if rect.collidepoint(event.pos):
+                        difficulty = level
+            continue
+
             
             x = event.pos[0] // 80
             y= event.pos[1] // 80
@@ -304,6 +329,8 @@ while running:
             
             if game_mode == None:
                 draw_menu()
+            elif game_mode == "bot" and difficulty == None:
+                draw_difficulty
             else:
                 if (row+col) % 2 == 0:
                     screen.blit(light,(x,y))
