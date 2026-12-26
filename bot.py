@@ -133,6 +133,11 @@ def minimax(board,color,rights,last_pawn,depth,alpha,beta):
     for move in moves:
        captured = board[move[2]][move[3]]
 
+       piece = board[move[0]][move[1]]
+       if piece.lower() =="p" and move[2] in [0,7]:
+           captures.append((10,move))
+           continue
+
        if captured != ".":
            captures.append((get_value(captured),move))
        else:
@@ -187,8 +192,9 @@ def minimax(board,color,rights,last_pawn,depth,alpha,beta):
         if score < high:
             high = score
     
-        if score < beta:
+        if high < beta:
             beta = high
+
         if beta <= alpha:
             break
 
