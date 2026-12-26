@@ -111,11 +111,11 @@ while running:
                             turn ="white"
 
                         if pieces.in_check(board.board,turn):
-                            if not pieces.has_move(board.board,turn,last_pawn):
+                            if not pieces.has_move(board.board,turn,last_pawn,rights):
                                 game_over = True
                                 message = turn + "is checkmate"
                         else:
-                            if not pieces.has_move(board.board,turn,last_pawn):
+                            if not pieces.has_move(board.board,turn,last_pawn,rights):
                                 game_over = True
                                 message = "Stalemate"
 
@@ -236,11 +236,11 @@ while running:
                         print("Draw by 50 move rule")
 
                     if pieces.in_check(board.board,turn):
-                        if not pieces.has_move(board.board,turn,last_pawn):
+                        if not pieces.has_move(board.board,turn,last_pawn,rights):
                             game_over = True
                             message = turn + "is checkmate"
                     else:
-                        if not pieces.has_move(board.board,turn,last_pawn):
+                        if not pieces.has_move(board.board,turn,last_pawn,rights):
                             game_over = True
                             message ="Stalemate"
                     if pieces.insufficient(board.board):
@@ -253,7 +253,7 @@ while running:
                    piece = board.board[y][x]
                    if piece != "." and (piece.isupper() and turn == "white" or piece.islower() and turn == "black"):
                        selected = (y,x)
-                       moves = pieces.legal(board.board,y,x,turn,last_pawn,rights)
+                       moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
                    else:
                        selected = None 
                        moves = []

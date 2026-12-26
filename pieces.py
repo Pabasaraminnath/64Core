@@ -308,7 +308,7 @@ def legal(board,row,col,color,rights=None,last_pawn = None):
           legal.append(move)
     return legal
 
-def has_move(board,color,last_pawn =None):
+def has_move(board,color,last_pawn =None,rights =None):
     for row in range(8):
         for col in range(8):
             piece = board[row][col]
@@ -316,12 +316,12 @@ def has_move(board,color,last_pawn =None):
             if piece ==".":
                 continue
             if color == "white" and piece.isupper():
-                moves = legal(board,row,col,color,None,last_pawn)
+                moves = legal(board,row,col,color,None,rights,last_pawn)
 
                 if len(moves)>0:
                    return True
             elif color == "black" and piece.islower():
-                moves = legal(board,row,col,color,None,last_pawn)
+                moves = legal(board,row,col,color,None,rights,last_pawn)
 
                 if len(moves)> 0:
                     return True
@@ -337,12 +337,12 @@ def insufficient(board):
             if piece != "."and piece.lower() !="k":
                 pieces.append(piece.lower())
 
-        if len(pieces) == 0:
+    if len(pieces) == 0:
+        return True
+    if len(pieces) ==1:
+        if piece[0] =="b" or pieces[0] =="n":
             return True
-        if len(pieces) ==1:
-            if piece[0] =="b" or pieces[0] =="n":
-                return True
-        return False
+    return False
 
 
 

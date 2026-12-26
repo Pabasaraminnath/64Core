@@ -278,7 +278,7 @@ def search(board,color,rights,last_pawn,alpha,beta,depth):
             captures.append((10,move))
 
         elif captured != ".":
-            captured.append((get_value(captured),move))
+            captures.append((get_value(captured),move))
 
         elif piece.lower() == "k" and abs(move[1] - move[3]) == 2:
             captures.append((1,move))
@@ -458,7 +458,7 @@ def get_replay(board,color,rights,last_pawn):
        new_rights = update_rights(board,move,rights)
        new_last=get_last(board,move)
 
-       if not pieces.has_move(new_board,color):
+       if not pieces.has_move(new_board,color,new_last,new_rights):
            if pieces.in_check(new_board,color):
                return 1000
 
