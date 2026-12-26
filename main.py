@@ -1,6 +1,7 @@
 import pygame
 import board
 import pieces
+import bot
 
 pygame.init()
 
@@ -116,6 +117,26 @@ def draw_difficulty():
         text = mode_font.render(level,True,(255,255,255))
         screen.blit(text,(260,245 + i * 90))
 
+def bot_move():
+    global turn,last_pawn,rights
+    global white_king,black_king
+    global black_left_rook,white_right_rook
+    global black_left_rook,black_right_rook
+
+    move = bot.get_move(board.board,"black",rights,last_pawn)
+
+    if move == None:
+        return
+    
+    old_board = [row.copy() for row in board.board]
+    old_rights = rights.copy()
+
+    board.board =bot.make_move(board.board,move)
+    rights = bot.update_rights(board.board,move,old_rights)
+    last_pawn = bot.get_last(old_board,move)
+
+    turn = "white"
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -163,6 +184,9 @@ while running:
 
                         selected = None
                         moves = []
+
+                        if game_mode =="bot" and turn =="black" and not game_over and not promote:
+                            bot_move()
                         break
                 continue
             if game_mode == None:
@@ -179,7 +203,8 @@ while running:
 
                     if rect.collidepoint(event.pos):
                         difficulty = level
-            continue
+            if game_mode == None or (game_mode =="bot" and difficulty == None):
+                continue
 
             
             x = event.pos[0] // 80
@@ -322,16 +347,17 @@ while running:
                        moves = []
 
             
-    for row in range(8):
-        for col in range(8):
-            x = col*80
-            y = row * 80
-            
+   
             if game_mode == None:
                 draw_menu()
             elif game_mode == "bot" and difficulty == None:
-                draw_difficulty
+                draw_difficulty()
             else:
+                for row in range(8):
+                        for col in range(8):
+                            x = col*80
+                            y = row * 80
+                            
                 if (row+col) % 2 == 0:
                     screen.blit(light,(x,y))
                 else:
@@ -352,17 +378,17 @@ while running:
                 font = pygame.font.SysFont(None,50)  
                 text = font.render(message,True,(255,0,0))
                 screen.blit(text,(150,300))
-    if promote:
-        for i,choice in enumerate(choices):
-            x =160 + i * 80
-            pygame.draw.rect(screen,(210,190,150),(x,280,80,80))
-            pygame.draw.rect(screen,(80,60,40),(x,280,80,80),2)
+            if promote:
+                for i,choice in enumerate(choices):
+                    x =160 + i * 80
+                    pygame.draw.rect(screen,(210,190,150),(x,280,80,80))
+                    pygame.draw.rect(screen,(80,60,40),(x,280,80,80),2)
 
-            piece = choice
+                    piece = choice
 
-            if board.board[pos[0]][pos[1]] == "p":
-                piece = choice.lower()
-            screen.blit(images[piece],(x + 5,285))
-    pygame.display.update() 
+                    if board.board[pos[0]][pos[1]] == "p":
+                        piece = choice.lower()
+                    screen.blit(images[piece],(x + 5,285))
+            pygame.display.update() 
 
-pygame.quit()     
+pygame.quit()  
