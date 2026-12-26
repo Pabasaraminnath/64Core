@@ -110,8 +110,74 @@ def pawn_score(board):
     return score
 
 def passed_pawn(board):
+    score = 0
 
+    for row in range(8):
+        for col in range(8):
+            piece = board[row][col]
 
+            if piece =="P":
+                passed =True
+
+                for r in range(row):
+                    for c in range(max(0,col - 1),min(8,col + 2)):
+                        if board[r][c] =="p":
+                            passed = False
+
+                if passed:
+                    score += (6 - row)
+            elif piece =="p":
+                passed = True
+
+                for r in range(row +1,8):
+                    for c in range(max(0,col -1),min(8,col+2)):
+                        if board[r][c] =="P":
+                            passed = False
+
+                if passed:
+                    score -=(row -1)
+    return score
+
+def mobility(board):
+    white_moves =len(get_move(board,"white",None,None))
+    black_moves = len(get_moves(board,"black",None,None))
+
+    return (white_moves - black_moves) * 0.1
+
+def rook_score(board):
+    score = 0
+
+    for col in range(8):
+        white_pawn =False
+        black_pawn =False
+
+        for row in range(8):
+            white_pawn = False
+            black_pawn = False
+
+            for row in range(8):
+                if board[row][col] =="P":
+                    white_pawn = True
+                elif board[row][col] =="p":
+                    black_pawn=True
+
+            for row in range(8):
+                piece =board[row][col]
+
+                if piece =="R":
+                    if not white_pawn and not black_pawn:
+                        score += 2
+                    elif not white_pawn:
+                        score += 1
+
+                elif piece =='r':
+                    if not white_pawn and not black_pawn:
+                        score -=2
+                    elif not black_pawn:
+                        score -= 1
+    return score
+                        
+def evaluate(board):
     score = 0
     white_castled = False
     black_castled =False
@@ -160,6 +226,9 @@ def passed_pawn(board):
         score -=5
 
     score += pawn_score(board)
+    score += passed_pawn(board)
+    score += mobility(board)
+    score += rook_score(board)
     return score
 
 def minimax(board,color,rights,last_pawn,depth,alpha,beta):
@@ -223,21 +292,21 @@ def minimax(board,color,rights,last_pawn,depth,alpha,beta):
         high = 99999
 
 
-    for move in moves:
-        new_board=make_move(board,move)
-        new_rights =update_rights(board,move,rights)
-        new_last =get_last(board,move)
+        for move in moves:
+            new_board=make_move(board,move)
+            new_rights =update_rights(board,move,rights)
+            new_last =get_last(board,move)
 
-        score = minimax(new_board,"white",new_rights,new_last,depth -1,alpha,beta)
+            score = minimax(new_board,"white",new_rights,new_last,depth -1,alpha,beta)
 
-        if score < high:
-            high = score
-    
-        if high < beta:
-            beta = high
+            if score < high:
+                high = score
+        
+            if high < beta:
+                beta = high
 
-        if beta <= alpha:
-            break
+            if beta <= alpha:
+                break
 
     return high
 
@@ -251,7 +320,7 @@ def get_replay(board,color,rights,last_pawn):
     if len(moves) ==0:
         if pieces.in_check(board,enemy):
             return 1000
-        return 0
+        return 
     high = -999
 
     for move in moves:
