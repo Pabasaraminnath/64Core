@@ -72,7 +72,46 @@ def get_score(board,move,color):
 
     return score
 
-def evaluate(board):
+def pawn_score(board):
+    score = 0
+
+    for col in range(8):
+        white = 0
+        black = 0
+
+        for row in range(8):
+            if board[row][col] =="P":
+                white += 1
+            elif board[row][col] =="p":
+                black += 1
+
+        if white > 1:
+            score -= 1
+
+        if white > 1:
+            score -= 1
+
+        if black > 1:
+            score += 1
+
+        if white > 0:
+            left = col >0 and any(board[row][col -1] =="P" for row in range (8))
+            right = col < 7 and any(board[row][col + 1]=="P" for row in range(8))
+
+            if not left and not right:
+                score -= 1
+
+        if black > 0:
+            left = col > 0 and any(board[row][col - 1] =="p" for row in range(8))
+            right = col< 7 and any(board[row][col + 1] =="p" for row in range(8))
+
+            if not left and not right:
+                score += 1
+    return score
+
+def passed_pawn(board):
+
+
     score = 0
     white_castled = False
     black_castled =False
@@ -119,6 +158,8 @@ def evaluate(board):
         score += 5
     if black_castled:
         score -=5
+
+    score += pawn_score(board)
     return score
 
 def minimax(board,color,rights,last_pawn,depth,alpha,beta):
@@ -274,7 +315,7 @@ def get_move(board,color,rights,last_pawn):
             enemy ="black"
         else:
             enemy="white"
-        score = minimax(new_board,enemy,new_rights,new_last,3,-9999,9999)
+        score = minimax(new_board,enemy,new_rights,new_last,3,alpha,beta)
 
         if color =="white":
             
