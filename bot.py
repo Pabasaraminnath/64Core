@@ -259,7 +259,7 @@ def search(board,color,rights,last_pawn,alpha,beta,depth):
 
         if not check:
             high = evaluate(board)
-            
+
             if high <= alpha:
                 return high
             if high < beta:
@@ -325,14 +325,17 @@ def minimax(board,color,rights,last_pawn,depth,alpha,beta):
 
     for move in moves:
        captured = board[move[2]][move[3]]
-
        piece = board[move[0]][move[1]]
+
        if piece.lower() =="p" and move[2] in [0,7]:
            captures.append((10,move))
-           continue
-
-       if captured != ".":
+           
+       elif captured != ".":
            captures.append((get_value(captured),move))
+           
+       elif piece.lower() =="k" and abs(move[1] - move[3]) == 2:
+           captures.append((1,move))
+           
        else:
            new_board = make_move(board,move)
 
