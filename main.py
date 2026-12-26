@@ -56,6 +56,7 @@ rights =[
 
 ]
 game_over = False
+game_mode = None
 promote = False
 pos = None
 choices =["Q","R","B","N"]
@@ -63,6 +64,7 @@ message =""
 selected_color = (255,255,0)
 
 running = True
+mode_font = pygame.font.SysFont(None,45)
 
 def get_position():
     return(
@@ -78,15 +80,40 @@ def get_position():
     )
 positions.append(get_position())
 
+
 if positions.count(get_position()) >=3:
     game_over= True
     message="Draw by threefold Repetition"
+
+def draw_menu():
+    screen.fill((40,40,40))
+
+    title = mode_font.render("64Core",True,(255,255,255))
+    screen.blit(title,(260,140))
+
+    pvp = mode_font.render("Player vs Player",True,(255,255,255))
+    bot = mode_font.render("Player vs Bot",True,(255,255,255))
+
+    pygame.draw.rect(screen,(80,80,80),(150,250,340,65))
+    pygame.draw.rect(screen,(80,80,80),(150,350,340,65))
+
+    screen.blit(pvp,(175,265))
+    screen.blit(bot,(190,365))
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
         if event.type== pygame.MOUSEBUTTONDOWN:
+
+            if game_mode == None:
+                if pygame.Rect(150,250,340,65).collidepoint(event.pos):
+                    game_mode ="pvp"
+                elif pygame.Rect(150,350,340,65).collidepoint(event.pos):
+                    game_mode = "bot"
+                continue
+            
             if game_over:
                 continue
 
@@ -109,6 +136,12 @@ while running:
                             turn = "black"
                         else:
                             turn ="white"
+
+                        positions.append(get_position())
+
+                        if positions.count(get_position()) >=3:
+                            game_over = True
+                            message = "Draw by Threefold repetition"
 
                         if pieces.in_check(board.board,turn):
                             if not pieces.has_move(board.board,turn,last_pawn,rights):
@@ -232,7 +265,12 @@ while running:
 
                         positions.append(get_position())
 
+                        if positions.count(get_position()) >= 3:
+                            game_over =True
+                            message ="Draw by Threefold Repetition"
+
                     if half_moves >= 100:
+                        game_over = True
                         print("Draw by 50 move rule")
 
                     if pieces.in_check(board.board,turn):
@@ -263,22 +301,25 @@ while running:
         for col in range(8):
             x = col*80
             y = row * 80
-
-            if (row+col) % 2 == 0:
-                screen.blit(light,(x,y))
+            
+            if game_mode == None:
+                draw_menu()
             else:
-                screen.blit(dark,(x,y))
+                if (row+col) % 2 == 0:
+                    screen.blit(light,(x,y))
+                else:
+                    screen.blit(dark,(x,y))
 
-            if(row,col)in moves:
-              pygame.draw.circle(screen,(128,128,128),(x + 40,y+40),10)
+                if(row,col)in moves:
+                  pygame.draw.circle(screen,(128,128,128),(x + 40,y+40),10)
 
 
-            piece =board.board[row][col]
+                piece =board.board[row][col]
 
-            if piece != ".":
-                screen.blit(images[piece],(x + 5,y + 5))
-            if selected == (row,col):
-                pygame.draw.rect(screen,selected_color,(x,y,80,80),4)
+                if piece != ".":
+                    screen.blit(images[piece],(x + 5,y + 5))
+                if selected == (row,col):
+                    pygame.draw.rect(screen,selected_color,(x,y,80,80),4)
 
             if game_over:
                 font = pygame.font.SysFont(None,50)  
