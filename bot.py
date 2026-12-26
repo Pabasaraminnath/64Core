@@ -238,9 +238,85 @@ def evaluate(board):
     score += rook_rank(board)
     return score
 
-def minimax(board,color,rights,last_pawn,depth,alpha,beta):
+def search(board,color,rights,last_pawn,alpha,beta,depth):
     if depth == 0:
         return evaluate(board)
+
+    check = pieces.in_check(board,color)
+    if color =="white":
+        high = -99999
+
+        if not check:
+            high = evaluate(board)
+            if high >= beta:
+                return high
+
+            if high > alpha:
+                alpha = high
+
+    else:
+        high = 99999
+
+        if not check:
+            high = evaluate(board)
+            
+            if high <= alpha:
+                return high
+            if high < beta:
+                beta = high
+
+    moves = get_moves(board,color,rights,last_pawn)
+
+    if check and len(moves) == 0:
+        if color =="white":
+            return -10000
+        return 10000
+
+    for move in moves:
+        piece = board[move[0]][move[1]]
+        captured = board[move[2]][move[3]]
+
+        if not check:
+            if captured == "." and not(
+                piece.lower()=="p" and move[1] != move[3]
+            ) and not(
+                piece.lower() =="p" and move[2] in [0,7]
+            ):
+                continue
+        new_board = make_move(board,move)
+        new_rights = update_rights(board,move,rights)
+        new_last = get_last(board,move)
+
+        if color =="white":
+            score = search(
+                new_board,"black",new_rights,new_last,alpha,beta,depth - 1
+                
+            )
+
+            if score > high:
+                high = score
+
+            if high > alpha:
+                alpha = high
+        else:
+            score = search(
+                
+                new_board,"white",new_rights,new_last,alpha,beta,depth -1
+            )
+            if score < high:
+                high = score
+
+            if high < beta:
+                beta = high
+
+        if beta <= alpha:
+            break
+
+    return high
+
+def minimax(board,color,rights,last_pawn,depth,alpha,beta):
+    if depth == 0:
+        return search(board,color,rights,last_pawn,alpha,beta,6)
       
     moves = get_moves(board,color,rights,last_pawn)
 
@@ -332,7 +408,7 @@ def get_replay(board,color,rights,last_pawn):
     if len(moves) ==0:
         if pieces.in_check(board,enemy):
             return 1000
-        return 
+        return
     high = -999
 
     for move in moves:
