@@ -316,12 +316,12 @@ def has_move(board,color,last_pawn =None,rights =None):
             if piece ==".":
                 continue
             if color == "white" and piece.isupper():
-                moves = legal(board,row,col,color,None,rights,last_pawn)
+                moves = legal(board,row,col,color,rights,last_pawn)
 
                 if len(moves)>0:
                    return True
             elif color == "black" and piece.islower():
-                moves = legal(board,row,col,color,None,rights,last_pawn)
+                moves = legal(board,row,col,color,rights,last_pawn)
 
                 if len(moves)> 0:
                     return True
