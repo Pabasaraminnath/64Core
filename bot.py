@@ -72,32 +72,59 @@ def get_score(board,move,color):
 
     return score
 
+def evaluate(board):
+    score = 0
+
+    for row in range(8):
+        for col in range(8):
+            piece=board[row][col]
+
+            if piece != ".":
+                if piece.isupper():
+                    score += get_value(piece)
+                else:
+                    score -= get_value(piece)
+
+                if(row,col) in [(3,3),(3,4),(4,3),(4,4)]:
+                    if piece.lower()in["P","n","b"]:
+                        if piece.isupper():
+                            score += 1
+                        else:
+                            score -= 1
+
+        return score
+
 def minimax(board,color,rights,last_pawn,depth,alpha,beta):
     if depth == 0:
-        score = 0
-
-        for row in range(8):
-            for col in range(8):
-                piece = board[row][col]
-
-                if piece != ".":
-                    if  piece.isupper():
-                        score += get_value(piece)
-                    else:
-                        score += get_value(piece)
-        return score
-    
+        return evaluate(board)
+      
     moves = get_moves(board,color,rights,last_pawn)
 
     captures =[]
     other =[]
 
     for move in moves:
-        if board[move[2]][move[3]] != ".":
-            captures.append(move)
-        else:
-            other.append(move)
-    moves = captures + other
+       captured = board[move[2]][move[3]]
+
+       if captured != ".":
+           captures.append((get_value(captured),move))
+       else:
+           other.append(move)
+
+    for i in range(len(captures)):
+        for j in range(i + 1,len(captures)):
+          if captures[i][0] < captures[j][0]:
+              captures[i],captures[j] = captures[j],captures[i]
+
+    moves = []
+
+    for item in captures:
+        moves.append(item[1])
+
+    moves += other
+
+
+    
 
     if len(moves) == 0:
         if pieces.in_check(board,color):
