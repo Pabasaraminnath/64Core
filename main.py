@@ -5,7 +5,7 @@ import bot
 
 pygame.init()
 
-screen = pygame.display.set_mode((640,640))
+screen = pygame.display.set_mode((700,640))
 pygame.display.set_caption("64Core")
 
 light = pygame.image.load("png/tile_light.png")
@@ -116,6 +116,24 @@ def draw_difficulty():
 
         text = mode_font.render(level,True,(255,255,255))
         screen.blit(text,(260,245 + i * 90))
+
+def draw_eval():
+    score = bot.evaluate(board.board)
+    value = score /100
+
+    if score > 1000:
+        score = 1000
+    elif score < -1000:
+        score = -1000
+
+    white_height = int((score + 1000)/ 2000 * 640)
+    pygame.draw.rect(screen,(255,255,255),(650,0,30,640))
+    pygame.draw.rect(screen,(40,40,40),(650,0,30,640 -white_height))
+    font = pygame.font.SysFont(None,25)
+    if value > 0:
+        value = "+" + str(round(value,1))
+    text = font.render(str(round(value,1)),True,(255,255,255))
+    screen.blit(text,(645,610))
 
 def bot_move():
     global half_moves
@@ -230,6 +248,7 @@ while running:
 
                         break
                 continue
+
             if game_mode == None:
                 if pygame.Rect(150, 250, 340, 65).collidepoint(event.pos):
                     game_mode = "pvp"
@@ -422,6 +441,9 @@ while running:
                         screen.blit(images[piece],(x + 5,y + 5))
                     if selected == (row,col):
                         pygame.draw.rect(screen,selected_color,(x,y,80,80),4)
+
+                    if game_mode != None:
+                        draw_eval()
 
     if game_over:
         font = pygame.font.SysFont(None,50)  
