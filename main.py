@@ -39,7 +39,7 @@ selected = None
 moves =[]
 history =[]
 ratings =[] 
-game_states =[]
+game_states =[[row[:] for row in board.board]]
 replay_index = 0
 analysis_mode = False
 turn ="white"
@@ -154,6 +154,7 @@ def draw_eval():
 
     height = 340
     white_height = int((score + 1000)/ 2000 * height)
+    black_height = height - white_height
 
     pygame.draw.rect(screen,(230,230,230),(655,150,24,height))
     pygame.draw.rect(screen,(35,35,35),(655,155,24,height))
@@ -200,7 +201,7 @@ def draw_clocks():
 
 def draw_history():
     title_font = pygame.font.SysFont(None,28)
-    font = pygame.font.SysFont(None,17)
+    font = pygame.font.SysFont(None,19)
 
     title = title_font.render("Move History",True,(255,255,255))
     screen.blit(title,(685,115))
@@ -210,16 +211,6 @@ def draw_history():
     if start % 2 != 0:
         start -= 1
 
-    short ={
-        "Brilliant":"Br",
-        "Great":"Gr",
-        "Best":"Be",
-        "Excellent":"Ex",
-        "Good":"G",
-        "Inaccuracy":"?!",
-        "Mistake":"?",
-         "Blunder":"??"
-    }
 
     for i in range(start,len(history),2):
         row = (i - start) //2
@@ -231,20 +222,10 @@ def draw_history():
         white = font.render(history[i],True,(255,255,255))
         screen.blit(white,(705,y))
 
-        if i < len(ratings):
-            rating = short.get(ratings[i],"")
-            text = font.render(rating,True,(180,200,140))
-            screen.blit(text,(735,y))
-
 
         if i+1 < len(history):
             black = font.render(history[i+1],True,(190,190,190))
             screen.blit(black,(765,y))
-
-            if i+1 < len(ratings):
-                rating = short.get(ratings[i+1],"")
-                text = font.render(rating,True,(180,200,140))
-                screen.blit(text,(790,y))
 
     for i in range(start,len(history),2):
         row = (i - start) //2
@@ -254,6 +235,7 @@ def draw_history():
 
 def draw_replay():
     font =pygame.font.SysFont(None,28)
+    small_font = pygame.font.SysFont(None,24)
 
     back = pygame.Rect(655,540,75,40)
     next =pygame.Rect(740,540,75,40)
@@ -267,6 +249,17 @@ def draw_replay():
     screen.blit(text,(665,550))
     text =font.render("NEXT",True,(255,255,255))
     screen.blit(text,(750,550))
+
+    if replay_index > 0 and replay_index -1 < len(ratings):
+        rating = ratings[replay_index - 1]
+    else:
+        rating = "Starting position"
+
+    label= small_font.render("Move rating:",True,(180,180,180))
+    result=font.render(rating,True,(255,220,140))
+
+    screen.blit(label,(660,400))
+    screen.blit(result,(660,470))
 
 def move_text(move):
     old_row = move[0]
@@ -391,9 +384,25 @@ while running:
 
                 analysis_rect = pygame.Rect(250,420,140,40)
 
-                if analysis_rect.collidepoint(event,pos):
+                if analysis_rect.collidepoint(event.pos):
                     analysis_mode = True
                     replay_index = 0
+
+                    if len(game_states) > 0:
+                        board.board=[row[:] for row in game_states[0]]
+                continue
+
+            if game_over and analysis_mode:
+                back_rect =pygame.Rect(655,540,75,40)
+                next_rect=pygame.Rect(740,540,75,40)
+
+                if back_rect.collidepoint(event.pos):
+                    replay_index =max(0,replay_index -1)
+                elif next_rect.collidepoint(event.pos):
+                    replay_index =min(len(game_states)- 1,replay_index +1)
+
+                if len(game_states) > 0:
+                    board.board = [row[:] for row in game_states[reply_index]]
                 continue
 
             if promote:
