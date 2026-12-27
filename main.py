@@ -199,7 +199,7 @@ def draw_clocks():
 
 def draw_history():
     title_font = pygame.font.SysFont(None,28)
-    font = pygame.font.SysFont(None,18)
+    font = pygame.font.SysFont(None,17)
 
     title = title_font.render("Move History",True,(255,255,255))
     screen.blit(title,(685,115))
@@ -209,6 +209,17 @@ def draw_history():
     if start % 2 != 0:
         start -= 1
 
+    short ={
+        "Brilliant":"Br",
+        "Great":"Gr",
+        "Best":"Be",
+        "Excellent":"Ex",
+        "Good":"G",
+        "Inaccuracy":"?!",
+        "Mistake":"?",
+         "Blunder":"??"
+    }
+
     for i in range(start,len(history),2):
         row = (i - start) //2
         y = 155 + row * 30
@@ -217,11 +228,22 @@ def draw_history():
         screen.blit(number,(685,y))
 
         white = font.render(history[i],True,(255,255,255))
-        screen.blit(white,(710,y))
+        screen.blit(white,(705,y))
+
+        if i < len(ratings):
+            rating = short.get(ratings[i],"")
+            text = font.render(rating,True,(180,200,140))
+            screen.blit(text,(735,y))
+
 
         if i+1 < len(history):
             black = font.render(history[i+1],True,(190,190,190))
             screen.blit(black,(765,y))
+
+            if i+1 < len(ratings):
+                rating = short.get(ratings[i+1],"")
+                text = font.render(rating,True,(180,200,140))
+                screen.blit(text,(790,y))
 
     for i in range(start,len(history),2):
         row = (i - start) //2
@@ -375,6 +397,10 @@ while running:
                             board.board[r][c] = choice
                         else:
                             board.board[r][c] = choice.lower()
+
+                       
+                        game_states.append([row[:]for row in board.board])
+                        ratings.append(bot.rate_move(old_board,board.board,turn))
 
                         promote = False
                         pos = None
@@ -549,7 +575,10 @@ while running:
                     if board.board[y][x]=="P" and y == 0 or board.board[y][x] == "p" and y == 7:
                         promote = True
                         pos = (y,x)
+                    
                     else:
+                        game_states.append([row[:]for row in board.board])
+                        ratings.append(bot.rate_move(old_board,board.board,old_color))
                         if turn =="white":
                             turn="black"
                         else:
