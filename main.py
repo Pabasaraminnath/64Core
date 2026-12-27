@@ -311,7 +311,8 @@ def bot_move():
         half_moves += 1
     board.board =bot.make_move(board.board,move)
     game_states.append([row[:] for row in board.board])
-    ratings.append(bot.rate_move(old_board,board.board,"black"))
+    ratings.append(bot.rate_move(old_board,board.board,"black",old_rights,old_last_pawn,move))
+
     rights = bot.update_rights(old_board,move,old_rights)
     white_king = rights[0]
     black_king = rights[1]
@@ -433,7 +434,7 @@ while running:
 
                        
                         game_states.append([row[:]for row in board.board])
-                        ratings.append(bot.rate_move(old_board,board.board,turn))
+                        ratings.append("Good")
 
                         promote = False
                         pos = None
@@ -539,7 +540,9 @@ while running:
                 if(y,x) in moves:
                     old_y,old_x = selected
                     history.append(move_text((old_y,old_x,y,x)))
+                    old_last_pawn = last_pawn
                     old_board = [row.copy() for row in board.board]
+                    old_rights = rights.copy()
                     old_color = turn
                     old_last_pawn = last_pawn
                     piece = board.board[old_y][old_x]
@@ -611,7 +614,7 @@ while running:
                     
                     else:
                         game_states.append([row[:]for row in board.board])
-                        ratings.append(bot.rate_move(old_board,board.board,old_color))
+                        ratings.append(bot.rate_move(old_board,board.board,old_color,old_rights,old_last_pawn,(old_y,old_x,y,x)))
                         if turn =="white":
                             turn="black"
                         else:

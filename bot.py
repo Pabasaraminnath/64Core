@@ -540,31 +540,58 @@ def get_move(board,color,rights,last_pawn,difficulty):
 
     return random.choice(best)
 
-def rate_move(before,after,color):
-    old_score = evaluate(before)
-    new_score = evaluate(after)
+def rate_move(before,after,color,rights,last_pawn,move):
+    moves = get_moves(before,color,rights,last_pawn)
+  
 
     if color == "white":
-        change = new_score - old_score
+        best = -99999
     else:
-        change = old_score - new_score
+        best = 99999
+    played = evaluate(after)
 
-    if change >= 5:
-        return "Great"
-    elif change >= 2:
-        return "Best"
-    elif change >= 0:
-        return "Good"
-    elif change >= -3:
-        return "Inaccuracy"
-    elif change >= -7:
-        return "Mistake"
-    else:
-        return "Blunder"
+    for option in moves:
+        new_board = make_move(before,option)
+        new_rights = update_rights(before,option,rights)
+        new_last = get_last(before,option)
+
+        if color == "white":
+            enemy = "black"
+        else:
+            enemy = "white"
+
+        score = minimax(
+            new_board,enemy,new_rights,new_last,1,float("-inf"),float("inf")
+        )
+        if color == "white":
+            if score > best:
+                best = score
+        else:
+            if score < best:
+                best = score
+
+        if option == move:
+            played = score
+
+        if color == "white":
+            change = best - played
+        else:
+            change = played - best
+
+        if change <= 0:
+            return "Best"
+        elif change <=30:
+            return"Good"
+        elif change <= 80:
+            return "Inaccuracy"
+        elif change <=150:
+            return "Mistake"
+        else:
+            return "Blunder"
 
 def copy_board(board):
     new_board=[]
-    for row in board:
+    for row in board:         
         new_board.append(row.copy())
 
     return new_board    
@@ -642,5 +669,4 @@ def get_last(board,move):
         return(new_row,new_col)
 
     return None 
-
 
