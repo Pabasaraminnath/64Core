@@ -123,6 +123,7 @@ def bot_move():
     global white_king,black_king
     global white_left_rook,white_right_rook
     global black_left_rook,black_right_rook
+    global game_over,message
 
     move = bot.get_move(board.board,"black",rights,last_pawn,difficulty)
 
@@ -151,6 +152,25 @@ def bot_move():
     last_pawn = bot.get_last(old_board,move)
     turn = "white"
     positions.append(get_position())
+
+    if not pieces.has_move(board.board,turn,last_pawn,rights):
+        if pieces.in_check(board.board,turn):
+            message = "Checkmate"
+        else:
+            message = "Stalemate"
+        game_over = True
+
+        if pieces.insufficient(board,board):
+            game_over = True
+            message = "Draw by insufficient material"
+
+        if half_moves >= 100:
+            game_over = True
+            message ="Draw by 50 move rule"
+
+        if positions.count(get_position()) >= 3:
+            game_over = True
+            message = "Draw by Threefold Repetition"
 
 while running:
     for event in pygame.event.get():
@@ -339,7 +359,7 @@ while running:
 
                     if half_moves >= 100:
                         game_over = True
-                        print("Draw by 50 move rule")
+                        message = "Draw by 50 move rule"
 
                     if pieces.in_check(board.board,turn):
                         if not pieces.has_move(board.board,turn,last_pawn,rights):
