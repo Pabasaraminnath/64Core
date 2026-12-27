@@ -37,6 +37,7 @@ for piece in images:
 
 selected = None
 moves =[]
+history =[]
 turn ="white"
 positions = []
 half_moves = 0
@@ -193,6 +194,48 @@ def draw_clocks():
     screen.blit(white_label,(700,560))
     screen.blit(white,(700,583))
 
+def draw_history():
+    title_font = pygame.font.SysFont(None,28)
+    font = pygame.font.SysFont(None,18)
+
+    title = title_font.render("Move History",True,(255,255,255))
+    screen.blit(title,(685,115))
+
+    start = max(0,len(history) - 20)
+
+    if start % 2 != 0:
+        start -= 1
+
+    for i in range(start,len(history),2):
+        row = (i - start) //2
+        y = 155 + row * 30
+
+        number = font.render(str(i//2 + 1)+ ".",True,(160,160,160))
+        screen.blit(number,(685,y))
+
+        white = font.render(history[i],True,(255,255,255))
+        screen.blit(white,(710,y))
+
+        if i+1 < len(history):
+            black = font.render(history[i+1],True,(190,190,190))
+            screen.blit(black,(765,y))
+
+    for i in range(start,len(history),2):
+        row = (i - start) //2
+        y = 155 + row * 30
+
+        number = font.render(str(i//2 + 1)+ ".",True,(160,160,160))
+
+def move_text(move):
+    old_row = move[0]
+    old_col = move[1]
+    new_row = move[2]
+    new_col =move[3]
+
+    start = chr(old_col + 97) + str(8 - old_row)
+    end = chr(new_col + 97) + str(8 - new_row)
+
+    return start + "-" + end
 
 def bot_move():
     global half_moves
@@ -211,6 +254,8 @@ def bot_move():
             message = "Stalemate"
         game_over =True
         return
+
+    history.append(move_text(move))
     
     old_board = [row.copy() for row in board.board]
     old_rights = rights.copy()
@@ -399,6 +444,7 @@ while running:
 
                 if(y,x) in moves:
                     old_y,old_x = selected
+                    history.append(move_text((old_y,old_x,y,x)))
                     old_last_pawn = last_pawn
                     piece = board.board[old_y][old_x]
 
@@ -557,6 +603,7 @@ while running:
 
             draw_eval()
             draw_clocks()
+            draw_history()
 
         
 
