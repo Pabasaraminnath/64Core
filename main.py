@@ -158,21 +158,21 @@ def draw_eval():
         score = -500 
 
     height = 340
-    score_position = (score + 500) / 1000
-    white_height = int(height * score_position)
+    
+    white_height = int(height * (score + 500) / 1000)
     black_height = height - white_height
 
     pygame.draw.rect(screen,(230,230,230),(655,150,24,black_height))
     pygame.draw.rect(screen,(35,35,35),(655,150 + black_height,24,white_height))
     pygame.draw.rect(screen,(100,100,100),(655,150,24,height),2)
 
-    font = pygame.font.SysFont(None,25)
+    font = pygame.font.SysFont(None,16)
     value = score / 100
-    value = score / 100
-    value_text = "+" + str(round(value,1)) if value > 0 else str(round(value,1))
+    
+    value_text = f"+{value:.1f}" if value > 0 else f"{value:.1f}"
 
     text = font.render(value_text,True,(255,255,255))
-    screen.blit(text,(650,505))
+    screen.blit(text,(650,485))
  
 def draw_clocks():
     font = pygame.font.SysFont(None,30)
@@ -181,11 +181,11 @@ def draw_clocks():
     white_seconds = int(white_time)
     black_seconds = int(black_time)
 
-    white_min =int(white_seconds) // 60
-    white_sec = int(white_seconds) % 60
+    white_min = white_seconds // 60
+    white_sec = white_seconds % 60
 
-    black_min = int(black_seconds) // 60
-    black_sec = int(black_seconds) % 60
+    black_min = black_seconds // 60
+    black_sec = black_seconds % 60
 
     pygame.draw.rect(screen,(100,100,100),(690,20,120,65))
     pygame.draw.rect(screen,(45,48,56),(690,555,120,65))
@@ -198,8 +198,8 @@ def draw_clocks():
     black_label = label_font.render("BLACK",True,(180,180,180))
     white_label = label_font.render("WHITE",True,(180,180,180))
 
-    black = font.render(str(black_min)+":"+str(black_sec).zfill(2),True,(255,255,255))
-    white = font.render(str(white_min)+":"+str(white_sec).zfill(2),True,(255,255,255))
+    black = font.render(f"{black_min}:{black_sec:02d}", True, (255, 255, 255))
+    white = font.render(f"{white_min}:{white_sec:02d}", True, (255, 255, 255))
 
     screen.blit(black_label,(700,25))
     screen.blit(black,(700,48))
@@ -293,7 +293,7 @@ def move_text(move):
     new_row = move[2]
     new_col =move[3]
 
-    columns ="abcdefg"
+    columns ="abcdefgh"
     start = columns[old_col] + str(8 - old_row)
     end = columns[new_col] +str(8 - new_row)
 
@@ -317,6 +317,7 @@ def bot_move():
         game_over =True
         return
 
+    
     history.append(move_text(move))
     
     old_board = [row.copy() for row in board.board]
@@ -376,7 +377,7 @@ while running:
     now = time.time()
     elapsed = now - last_time
     last_time = now
-    if time_control != None and not game_over:
+    if time_control is not None and not game_over:
         if turn == "white":
             white_time -= elapsed
         else:
@@ -544,11 +545,16 @@ while running:
                if piece == ".":
                     continue
 
-               correct_color = piece.isupper() and turn == "white" or piece.islower() and turn == "black"
+               correct_color = False
+
+               if piece.isupper() and turn =="white":
+                   correct_color = True
+               if piece.islower() and turn == "black":
+                  correct_color = True
 
                if correct_color:
-                    selected = (y,x)
-                    rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
+                    selected = (y, x)
+                    rights = [white_king, black_king, white_left_rook, white_right_rook, black_left_rook, black_right_rook]
                     moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
                     print("Selected:", piece)
                     print("Legal moves:", moves)
@@ -556,8 +562,8 @@ while running:
             else:
 
                 if(y,x) in moves:
-                    old_y,old_x = selected
-                    history.append(move_text((old_y,old_x,y,x)))
+                    old_y, old_x = selected
+                    history.append(move_text((old_y, old_x, y, x)))
                     old_last_pawn = last_pawn
                     old_board = [row.copy() for row in board.board]
                     old_rights = rights.copy()
