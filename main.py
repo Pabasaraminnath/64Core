@@ -41,6 +41,7 @@ history =[]
 ratings =[] 
 game_states =[]
 replay_index = 0
+analysis_mode = False
 turn ="white"
 positions = []
 half_moves = 0
@@ -369,7 +370,7 @@ while running:
 
         if event.type== pygame.MOUSEBUTTONDOWN:
 
-            if game_over:
+            if game_over and not analysis_mode:
                 home_rect = pygame.Rect(250,365,140,40)
 
                 if home_rect.collidepoint(event.pos):
@@ -379,11 +380,20 @@ while running:
                     time_control=None
                     board.reset_board()
                     game_states =[[row[:] for row in board.board]]
+                    analysis_mode = False
+                    replay_index = 0
+                    ratings = []
                     turn ="white"
                     history =[]
                     positions =[]
                     selected = None
                     moves =[]
+
+                analysis_rect = pygame.Rect(250,420,140,40)
+
+                if analysis_rect.collidepoint(event,pos):
+                    analysis_mode = True
+                    replay_index = 0
                 continue
 
             if promote:
@@ -670,11 +680,13 @@ while running:
             draw_eval()
             draw_clocks()
             draw_history()
-            draw_replay()
+
+            if game_over and analysis_mode:
+              draw_replay()
 
         
 
-    if game_over:
+    if game_over and not analysis_mode:
         
         pygame.draw.rect(screen,(25,25,30),(90,245,460,150))
         pygame.draw.rect(screen,(180,150,90),(90,245,460,150),3)
@@ -701,6 +713,15 @@ while running:
         home_font = pygame.font.SysFont(None,28)
         home_text = home_font.render("HOME",True,(255,255,255))
         screen.blit(home_text,(290,375))
+
+        analysis_rect=pygame.Rect(250,420,140,40)
+        pygame.draw.rect(screen,(70,70,70),analysis_rect)
+        pygame.draw.rect(screen,(200,180,120),analysis_rect,2)
+
+        analysis_font = pygame.font.SysFont(None,25)
+        analysis_text = analysis_font.render("GAME ANALYSIS",True,(255,255,255))
+        screen.blit(analysis_text,(253,432))
+        
     if promote:
         for i,choice in enumerate(choices):
             x =160 + i * 80
