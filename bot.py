@@ -545,9 +545,10 @@ def rate_move(before,after,color,rights,last_pawn,move):
   
 
     if color == "white":
-        best = -99999
+        best = float("-inf")
     else:
-        best = 99999
+        best = float("inf")
+
     played = evaluate(after)
 
     for option in moves:
@@ -573,21 +574,24 @@ def rate_move(before,after,color,rights,last_pawn,move):
         if option == move:
             played = score
 
-        if color == "white":
-            change = best - played
-        else:
-            change = played - best
+    if played == None:
+        return "Good"
 
-        if change <= 0:
-            return "Best"
-        elif change <=30:
-            return"Good"
-        elif change <= 80:
-            return "Inaccuracy"
-        elif change <=150:
-            return "Mistake"
-        else:
-            return "Blunder"
+    if color == "white":
+        change = best - played
+    else:
+        change = played - best
+
+    if change <= 0:
+        return "Best"
+    elif change <=0.3:
+        return"Good"
+    elif change <= 0.8:
+        return "Inaccuracy"
+    elif change <= 1.5:
+        return "Mistake"
+    else:
+        return "Blunder"
 
 def copy_board(board):
     new_board=[]

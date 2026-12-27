@@ -265,8 +265,8 @@ def draw_replay():
     label= small_font.render("Move rating:",True,(180,180,180))
     result=font.render(rating,True,(255,220,140))
 
-    screen.blit(label,(660,400))
-    screen.blit(result,(660,470))
+    screen.blit(label,(660,430))
+    screen.blit(result,(660,460))
 
 def move_text(move):
     old_row = move[0]
@@ -291,7 +291,7 @@ def bot_move():
 
     if move == None:
         if pieces.in_check(board.board,"black"):
-            message = "Checkmate"
+            message = "Black is Checkmated"
         else:
             message = "Stalemate"
         game_over =True
@@ -301,6 +301,7 @@ def bot_move():
     
     old_board = [row.copy() for row in board.board]
     old_rights = rights.copy()
+    old_last_pawn = last_pawn
 
     piece = board.board[move[0]][move[1]]
     captured = board.board[move[2]][move[3]]
@@ -327,7 +328,7 @@ def bot_move():
 
     if not pieces.has_move(board.board,turn,last_pawn,rights):
         if pieces.in_check(board.board,turn):
-            message = "Checkmate"
+            message = "White is Checkmated"
         else:
             message = "Stalemate"
         game_over = True
@@ -453,7 +454,7 @@ while running:
                         if pieces.in_check(board.board,turn):
                             if not pieces.has_move(board.board,turn,last_pawn,rights):
                                 game_over = True
-                                message = turn + "is checkmate"
+                                message = turn.capitalize() + "is checkmated"
                         else:
                             if not pieces.has_move(board.board,turn,last_pawn,rights):
                                 game_over = True
@@ -633,7 +634,7 @@ while running:
                     if pieces.in_check(board.board,turn):
                         if not pieces.has_move(board.board,turn,last_pawn,rights):
                             game_over = True
-                            message = turn + "is checkmate"
+                            message = turn.capitalize()+"is Checkmated"
                     else:
                         if not pieces.has_move(board.board,turn,last_pawn,rights):
                             game_over = True
@@ -704,7 +705,9 @@ while running:
                         pygame.draw.rect(screen,selected_color,(x,y,80,80),4)
 
             draw_eval()
-            draw_clocks()
+
+            if not analysis_mode:
+               draw_clocks()
             draw_history()
 
             if game_over and analysis_mode:
@@ -714,8 +717,8 @@ while running:
 
     if game_over and not analysis_mode:
         
-        pygame.draw.rect(screen,(25,25,30),(90,245,460,150))
-        pygame.draw.rect(screen,(180,150,90),(90,245,460,150),3)
+        pygame.draw.rect(screen,(25,25,30),(90,220,460,270))
+        pygame.draw.rect(screen,(180,150,90),(90,220,460,270),3)
 
         if "checkmate" in message.lower():
             title ="CHECKMATE"
@@ -732,21 +735,21 @@ while running:
         screen.blit(text,(210,275))
         screen.blit(detail,(110,345))
 
-        home_rect = pygame.Rect(250,365,140,40)
+        home_rect = pygame.Rect(250,390,140,40)
         pygame.draw.rect(screen,(70,70,70),home_rect)
         pygame.draw.rect(screen,(200,180,120),home_rect,2)
 
         home_font = pygame.font.SysFont(None,28)
         home_text = home_font.render("HOME",True,(255,255,255))
-        screen.blit(home_text,(290,375))
+        screen.blit(home_text,(290,400))
 
-        analysis_rect=pygame.Rect(250,420,140,40)
+        analysis_rect=pygame.Rect(225,440,190,40)
         pygame.draw.rect(screen,(70,70,70),analysis_rect)
         pygame.draw.rect(screen,(200,180,120),analysis_rect,2)
 
         analysis_font = pygame.font.SysFont(None,25)
         analysis_text = analysis_font.render("GAME ANALYSIS",True,(255,255,255))
-        screen.blit(analysis_text,(253,432))
+        screen.blit(analysis_text,(228,448))
         
     if promote:
         for i,choice in enumerate(choices):
