@@ -129,6 +129,7 @@ def draw_eval():
     white_height = int((score + 1000)/ 2000 * 640)
     pygame.draw.rect(screen,(255,255,255),(650,0,30,640))
     pygame.draw.rect(screen,(40,40,40),(650,0,30,640 -white_height))
+    pygame.draw.rect(screen,(100,100,100),(650,0,30,640),2)
     font = pygame.font.SysFont(None,25)
     if value > 0:
         value = "+" + str(round(value,1))
