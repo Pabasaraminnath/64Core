@@ -156,8 +156,8 @@ def draw_eval():
     white_height = int((score + 1000)/ 2000 * height)
     black_height = height - white_height
 
-    pygame.draw.rect(screen,(230,230,230),(655,150,24,height))
-    pygame.draw.rect(screen,(35,35,35),(655,155,24,height))
+    pygame.draw.rect(screen,(230,230,230),(655,150,24,black_height))
+    pygame.draw.rect(screen,(35,35,35),(655,150 + black_height,24,white_height))
     pygame.draw.rect(screen,(100,100,100),(655,150,24,height),2)
 
     font = pygame.font.SysFont(None,25)
@@ -170,7 +170,7 @@ def draw_eval():
 
     text = font.render(value,True,(255,255,255))
     screen.blit(text,(650,505))
-
+ 
 def draw_clocks():
     font = pygame.font.SysFont(None,30)
     label_font = pygame.font.SysFont(None,20)
