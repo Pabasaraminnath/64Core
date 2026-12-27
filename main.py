@@ -2,6 +2,7 @@ import pygame
 import board
 import pieces
 import bot
+import time
 
 pygame.init()
 
@@ -60,6 +61,11 @@ game_over = False
 game_mode = None
 difficulty = None
 promote = False
+time_control = None
+clock_time = 0
+white_time = 0
+black_time = 0
+last_time = time.time()
 pos = None
 choices =["Q","R","B","N"]
 message =""
@@ -117,6 +123,21 @@ def draw_difficulty():
         text = mode_font.render(level,True,(255,255,255))
         screen.blit(text,(260,245 + i * 90))
 
+def draw_time():
+    screen.fill((40,40,40))
+
+    title = mode_font.render("Choose Time Control",True,(255,255,255))
+    screen.blit(title,(155,140))
+
+    levels = ["Bullet - 1 min","Blitz - 3 min","Rapid - 10 min"]
+
+    for i,level in enumerate(levels):
+        rect = pygame.Rect(170,230 + i * 90,300,65)
+        pygame.draw.rect(screen,(80,80,80),rect)
+
+        text = mode_font.render(level,True,(255,255,255))
+        screen.blit(text,(195,245 + i * 90))
+
 def draw_eval():
     score = bot.evaluate(board.board)
     value = score /100
@@ -135,6 +156,19 @@ def draw_eval():
         value = "+" + str(round(value,1))
     text = font.render(str(round(value,1)),True,(255,255,255))
     screen.blit(text,(645,610))
+
+def draw_clocks():
+    font = pygame.font.SysFont(None,30)
+
+    white_min =int(white_time) // 60
+    white_sec = int(white_time) % 60
+    black_min = int(black_time) // 60
+    black_sec = int(black_time) % 60
+
+    white = font.render("White:" + str(white_min) + ":"+ str(white_sec).zfill(2),True,(255,255,255))
+    black = font.render("Black:" + str(black_min)+ ":"+ str(black_sec).zfill(2),True,(255,255,255))
+    screen.blit(black,(650,20))
+    screen.blit(white,(650,580))
 
 def bot_move():
     global half_moves
@@ -197,6 +231,26 @@ def bot_move():
             message = "Draw by Threefold Repetition"
 
 while running:
+
+    now = time.time()
+    elapsed = now - last_time
+    last_time = now
+    if time_control != None and not game_over:
+        if turn == "white":
+            white_time -= elapsed
+        else:
+            black_time -= elapsed
+
+        if white_time <= 0:
+            white_time = 0
+            game_over = True
+            message = "Black wins on time"
+
+        elif black_time <= 0:
+            black_time = 0
+            game_over = True
+            message = "White wins on time"
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
@@ -251,6 +305,10 @@ while running:
                 continue
 
             if game_mode == None:
+                
+                if time_control != None:
+                    draw_clocks()
+
                 if pygame.Rect(150, 250, 340, 65).collidepoint(event.pos):
                     game_mode = "pvp"
                 elif pygame.Rect(150, 350, 340, 65).collidepoint(event.pos):
@@ -259,12 +317,26 @@ while running:
             elif game_mode == "bot" and difficulty == None:
                 levels = ["easy", "medium", "hard"]
 
+            elif time_control == None:
+                levels =["bullet","blitz","rapid"]
+                times = [60,180,600]
+
+                for i,level in enumerate(levels):
+                    rect = pygame.Rect(170,230 + i * 90 ,300,65)
+
+                    if rect.collidepoint(event.pos):
+                        time_control = level
+                        clock_time = times[i]
+                        white_time = clock_time
+                        black_time = clock_time
+                        last_time = time.time()
+
                 for i, level in enumerate(levels):
                     rect = pygame.Rect(170, 230 + i * 90, 300, 65)
 
                     if rect.collidepoint(event.pos):
                         difficulty = level
-            if game_mode == None or (game_mode =="bot" and difficulty == None):
+            if game_mode == None or (game_mode =="bot" and difficulty == None)or time_control == None:
                 continue
 
             if game_mode == "bot" and turn == "black":
@@ -421,6 +493,8 @@ while running:
         draw_menu()
     elif game_mode == "bot" and difficulty == None:
         draw_difficulty()
+    elif time_control == None:
+        draw_time()
     else:
         for row in range(8):
                 for col in range(8):
