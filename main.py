@@ -6,7 +6,7 @@ import time
 
 pygame.init()
 
-screen = pygame.display.set_mode((700,640))
+screen = pygame.display.set_mode((820,640))
 pygame.display.set_caption("64Core")
 
 light = pygame.image.load("png/tile_light.png")
@@ -167,8 +167,13 @@ def draw_clocks():
 
     white = font.render("White:" + str(white_min) + ":"+ str(white_sec).zfill(2),True,(255,255,255))
     black = font.render("Black:" + str(black_min)+ ":"+ str(black_sec).zfill(2),True,(255,255,255))
-    screen.blit(black,(650,20))
-    screen.blit(white,(650,580))
+
+    if turn == "white":
+        pygame.draw.rect(screen,(70,70,70),(685,565,130,45))
+    else:
+        pygame.draw.rect(screen,(70,70,70),(685,5,130,45))
+    screen.blit(black,(690,20))
+    screen.blit(white,(690,580))
 
 def bot_move():
     global half_moves
@@ -305,8 +310,8 @@ while running:
                 continue
 
             if game_mode == None:
-                
-                if time_control != None:
+
+                if time_control != None and time_control != None:
                     draw_clocks()
 
                 if pygame.Rect(150, 250, 340, 65).collidepoint(event.pos):
