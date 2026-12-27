@@ -311,9 +311,6 @@ while running:
 
             if game_mode == None:
 
-                if time_control != None and time_control != None:
-                    draw_clocks()
-
                 if pygame.Rect(150, 250, 340, 65).collidepoint(event.pos):
                     game_mode = "pvp"
                 elif pygame.Rect(150, 350, 340, 65).collidepoint(event.pos):
@@ -321,6 +318,12 @@ while running:
 
             elif game_mode == "bot" and difficulty == None:
                 levels = ["easy", "medium", "hard"]
+
+                for i,level in enumerate(levels):
+                    rect = pygame.Rect(170,230 + i * 90,300,65)
+
+                    if rect.collidepoint(event.pos):
+                        difficulty = level
 
             elif time_control == None:
                 levels =["bullet","blitz","rapid"]
@@ -341,8 +344,7 @@ while running:
 
                     if rect.collidepoint(event.pos):
                         difficulty = level
-            if game_mode == None or (game_mode =="bot" and difficulty == None)or time_control == None:
-                continue
+          
 
             if game_mode == "bot" and turn == "black":
                 continue
@@ -501,29 +503,44 @@ while running:
     elif time_control == None:
         draw_time()
     else:
+       
+
+        white_check = pieces.in_check(board.board,"white")
+        black_check = pieces.in_check(board.board,"black")
         for row in range(8):
-                for col in range(8):
-                    x = col*80
-                    y = row * 80
-                                
-                    if (row+col) % 2 == 0:
-                        screen.blit(light,(x,y))
-                    else:
-                        screen.blit(dark,(x,y))
+         for col in range(8):
+            x = col*80
+            y = row * 80
+                        
+            if (row+col) % 2 == 0:
+                screen.blit(light,(x,y))
+            else:
+                screen.blit(dark,(x,y))
 
-                    if(row,col)in moves:
-                        pygame.draw.circle(screen,(128,128,128),(x + 40,y+40),10)
+            piece =board.board[row][col]
 
+            if(row,col)in moves:
+                if piece ==".":
+                    pygame.draw.circle(screen,(128,128,128),(x + 40,y+40),10)
+                else:
+                    pygame.draw.circle(screen,(100,100,100),(x +40,y + 40),35,4)
+                
+            if piece != ".":
+                screen.blit(images[piece],(x + 5,y + 5))
 
-                    piece =board.board[row][col]
+            if piece == "K" and white_check:
+                pygame.draw.rect(screen,(255,0,0),(x,y,80,80),5)
+            if piece =="k" and black_check:
+                pygame.draw.rect(screen,(255,0,0),(x,y,80,80),5)
 
-                    if piece != ".":
-                        screen.blit(images[piece],(x + 5,y + 5))
-                    if selected == (row,col):
-                        pygame.draw.rect(screen,selected_color,(x,y,80,80),4)
+            if selected == (row,col):
+                pygame.draw.rect(screen,selected_color,(x,y,80,80),4)
 
-                    if game_mode != None:
-                        draw_eval()
+            if selected == (row,col):
+                pygame.draw.rect(screen,selected_color,(x,y,80,80),4)
+        draw_eval
+
+    
 
     if game_over:
         font = pygame.font.SysFont(None,50)  
