@@ -250,6 +250,13 @@ def draw_replay():
     text =font.render("NEXT",True,(255,255,255))
     screen.blit(text,(750,550))
 
+    exit_rect = pygame.Rect(700,590,100,35)
+    pygame.draw.rect(screen,(70,70,70),exit_rect)
+    pygame.draw.rect(screen,(200,180,120),exit_rect,2)
+
+    text = font.render("EXIT",True,(255,255,255))
+    screen.blit(text,(725,598))
+
     if replay_index > 0 and replay_index -1 < len(ratings):
         rating = ratings[replay_index - 1]
     else:
@@ -395,6 +402,13 @@ while running:
             if game_over and analysis_mode:
                 back_rect =pygame.Rect(655,540,75,40)
                 next_rect=pygame.Rect(740,540,75,40)
+                exit_rect = pygame.Rect(700,590,100,35)
+
+                if exit_rect.collidepoint(event.pos):
+                    analysis_mode=False
+                    replay_index = len(game_states)-1
+                    board.board =[row[:] for row in game_states[replay_index]]
+                    continue
 
                 if back_rect.collidepoint(event.pos):
                     replay_index =max(0,replay_index -1)
@@ -402,7 +416,7 @@ while running:
                     replay_index =min(len(game_states)- 1,replay_index +1)
 
                 if len(game_states) > 0:
-                    board.board = [row[:] for row in game_states[reply_index]]
+                    board.board = [row[:] for row in game_states[replay_index]]
                 continue
 
             if promote:
