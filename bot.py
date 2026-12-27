@@ -481,7 +481,7 @@ def get_replay(board,color,rights,last_pawn):
        
     return high
    
-def get_move(board,color,rights,last_pawn):
+def get_move(board,color,rights,last_pawn,difficulty):
     moves = get_moves(board,color,rights,last_pawn)
 
     if len(moves) == 0:
@@ -497,6 +497,13 @@ def get_move(board,color,rights,last_pawn):
     alpha = -9999
     beta = 9999
 
+    if difficulty == "easy":
+        depth = 1
+    elif difficulty == "medium":
+        depth = 2
+    else:
+        depth = 3
+
     for move in moves:
         
 
@@ -508,7 +515,7 @@ def get_move(board,color,rights,last_pawn):
             enemy ="black"
         else:
             enemy="white"
-        score = minimax(new_board,enemy,new_rights,new_last,3,alpha,beta)
+        score = minimax(new_board,enemy,new_rights,new_last,depth,alpha,beta)
 
         if color =="white":
             
