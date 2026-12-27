@@ -16,30 +16,33 @@ dark = pygame.image.load("png/tile_dark.png")
 light =pygame.transform.scale(light,(80,80))
 dark = pygame.transform.scale(dark,(80,80))
 
-images={
-     "K":"white_king",
-     "Q":"white_queen",
-     "R":"white_rook",
-     "B":"white_bishop",
-      "N":"white_knight",
-      "P":"white_pawn",
-      "k":"black_king",
-      "q":"black_queen",
-      "r":"black_rook",
-      "b":"black_bishop",
-      "n":"black_knight",
-       "p":"black_pawn"
+images = {}
+
+names = {
+    "K": "white_king",
+    "Q": "white_queen",
+    "R": "white_rook",
+    "B": "white_bishop",
+    "N": "white_knight",
+    "P": "white_pawn",
+    "k": "black_king",
+    "q": "black_queen",
+    "r": "black_rook",
+    "b": "black_bishop",
+    "n": "black_knight",
+    "p": "black_pawn"
 }
 
-for piece in images:
-    images[piece]=pygame.image.load("png/"+ images[piece]+".png")
-    images[piece]=pygame.transform.scale(images[piece],(70,70))
+for piece in names:
+    image = pygame.image.load("png/" + names[piece] + ".png")
+    images[piece] = pygame.transform.scale(image, (70, 70))
 
 selected = None
 moves =[]
 history =[]
 white_captured =[]
 black_captured =[] 
+opening ="Starting Position"
 ratings =[] 
 game_states =[[row[:] for row in board.board]]
 replay_index = 0
@@ -147,7 +150,7 @@ def draw_time():
 
 def draw_eval():
     score = bot.evaluate(board.board)
-    value = score /100
+    
 
     if score > 500:
         score = 500
@@ -201,6 +204,9 @@ def draw_clocks():
     screen.blit(white_label,(700,560))
     screen.blit(white,(700,583))
 
+
+
+
 def draw_history():
     title_font = pygame.font.SysFont(None,28)
     font = pygame.font.SysFont(None,19)
@@ -214,11 +220,6 @@ def draw_history():
         start -= 1
 
 
-    for i in range(start,len(history),2):
-        row = (i - start) //2
-        y = 155 + row * 30
-
-        number = font.render(str(i//2 + 1)+ ".",True,(160,160,160))
         screen.blit(number,(685,y))
 
         white = font.render(history[i],True,(255,255,255))
@@ -539,30 +540,12 @@ while running:
 
             if selected == None:
                 piece = board.board[y][x]
-                if piece =="P" and turn =="white" or piece =="p" and turn =="black":
-                    selected=(y,x)
-                    rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                    moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
-                elif piece == "R" and turn=="white" or piece =="r" and turn =="black":
-                    selected =(y,x)
-                    rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                    moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
-                elif piece == "B" and turn =="white" or piece == "b" and turn =="black":
-                    selected =(y,x)
-                    rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                    moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
-                elif piece == "N" and turn=="white" or piece == "n" and turn=="black":
-                     selected =(y,x)
-                     rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                     moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
-                elif piece == "Q" and turn=="white" or piece == "q" and turn =="black":
+
+                if piece != "." and (piece.isupper() and turn == "white" or piece.islower() and turn == "black"):
                     selected = (y,x)
                     rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
                     moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
-                elif piece == "K" and turn=="white" or piece == "k" and turn=="black":
-                    selected = (y,x)
-                    rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
-                    moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
+                        
             else:
 
                 if(y,x) in moves:
@@ -693,7 +676,9 @@ while running:
                         bot_move()
                 else:
                    piece = board.board[y][x]
-                   if piece != "." and (piece.isupper() and turn == "white" or piece.islower() and turn == "black"):
+                   correct_color = piece.isupper() and turn == "white" or piece.islower() and turn == "black"
+
+                   if piece != "." and correct_color:
                        selected = (y,x)
                        moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
                    else:
