@@ -216,25 +216,19 @@ def draw_history():
 
     start = max(0,len(history) - 20)
 
-    if start % 2 != 0:
-        start -= 1
-
-
-        screen.blit(number,(685,y))
-
-        white = font.render(history[i],True,(255,255,255))
-        screen.blit(white,(705,y))
-
-
-        if i+1 < len(history):
-            black = font.render(history[i+1],True,(190,190,190))
-            screen.blit(black,(765,y))
-
     for i in range(start,len(history),2):
         row = (i - start) //2
         y = 155 + row * 30
 
         number = font.render(str(i//2 + 1)+ ".",True,(160,160,160))
+        screen.blit(number,(685,y))
+
+        white = font.render(history[i],True,(255,255,255))
+        screen.blit(number,(705,y))
+
+        if i + 1 < len(history):
+            black = font.render(history[i+1],True,(190,190,190))
+            screen.blit(black,(765,y))
 
     small_font = pygame.font.SysFont(None,20)
     white_text = small_font.render("White captured:",True,(255,255,255))
@@ -254,6 +248,7 @@ def draw_history():
         small_piece = pygame.transform.scale(images[piece],(18,18))
         screen.blit(small_piece,(x,530))
         x += 20
+        
 def draw_replay():
     font =pygame.font.SysFont(None,28)
     small_font = pygame.font.SysFont(None,24)
