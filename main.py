@@ -38,6 +38,9 @@ for piece in images:
 selected = None
 moves =[]
 history =[]
+ratings =[] 
+game_states =[]
+replay_index = 0
 turn ="white"
 positions = []
 half_moves = 0
@@ -226,6 +229,22 @@ def draw_history():
 
         number = font.render(str(i//2 + 1)+ ".",True,(160,160,160))
 
+def draw_replay():
+    font =pygame.font.SysFont(None,28)
+
+    back = pygame.Rect(655,540,75,40)
+    next =pygame.Rect(740,540,75,40)
+
+    pygame.draw.rect(screen,(70,70,70),back)
+    pygame.draw.rect(screen,(200,180,120),back,2)
+    pygame.draw.rect(screen,(70,70,70),next)
+    pygame.draw.rect(screen,(200,180,120),next,2)
+
+    text =font.render("BACK",True,(255,255,255))
+    screen.blit(text,(665,550))
+    text =font.render("NEXT",True,(255,255,255))
+    screen.blit(text,(750,550))
+
 def move_text(move):
     old_row = move[0]
     old_col = move[1]
@@ -268,6 +287,8 @@ def bot_move():
     else:
         half_moves += 1
     board.board =bot.make_move(board.board,move)
+    game_states.append([row[:] for row in board.board])
+    ratings.append(bot.rate_move(old_board,board.board,"black"))
     rights = bot.update_rights(old_board,move,old_rights)
     white_king = rights[0]
     black_king = rights[1]
@@ -327,6 +348,20 @@ while running:
         if event.type== pygame.MOUSEBUTTONDOWN:
 
             if game_over:
+                home_rect = pygame.Rect(250,365,140,40)
+
+                if home_rect.collidepoint(event.pos):
+                    game_over = False
+                    game_mode= None
+                    difficulty = None
+                    time_control=None
+                    board.reset_board()
+                    game_states =[[row[:] for row in board.board]]
+                    turn ="white"
+                    history =[]
+                    positions =[]
+                    selected = None
+                    moves =[]
                 continue
 
             if promote:
@@ -445,6 +480,8 @@ while running:
                 if(y,x) in moves:
                     old_y,old_x = selected
                     history.append(move_text((old_y,old_x,y,x)))
+                    old_board = [row.copy() for row in board.board]
+                    old_color = turn
                     old_last_pawn = last_pawn
                     piece = board.board[old_y][old_x]
 
@@ -604,13 +641,37 @@ while running:
             draw_eval()
             draw_clocks()
             draw_history()
+            draw_replay()
 
         
 
     if game_over:
-        font = pygame.font.SysFont(None,50)  
-        text = font.render(message,True,(255,0,0))
-        screen.blit(text,(150,300))
+        
+        pygame.draw.rect(screen,(25,25,30),(90,245,460,150))
+        pygame.draw.rect(screen,(180,150,90),(90,245,460,150),3)
+
+        if "checkmate" in message.lower():
+            title ="CHECKMATE"
+        elif "stalemate" in message.lower():
+            title ="STALEMATE"
+        else:
+            title ="DRAW"
+
+        title_font = pygame.font.SysFont(None,48)
+        msg_font = pygame.font.SysFont(None,28)
+
+        text = title_font.render(title,True,(255,200,100))
+        detail = msg_font.render(message,True,(255,255,255))
+        screen.blit(text,(210,275))
+        screen.blit(detail,(110,345))
+
+        home_rect = pygame.Rect(250,365,140,40)
+        pygame.draw.rect(screen,(70,70,70),home_rect)
+        pygame.draw.rect(screen,(200,180,120),home_rect,2)
+
+        home_font = pygame.font.SysFont(None,28)
+        home_text = home_font.render("HOME",True,(255,255,255))
+        screen.blit(home_text,(290,375))
     if promote:
         for i,choice in enumerate(choices):
             x =160 + i * 80

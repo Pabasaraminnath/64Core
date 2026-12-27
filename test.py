@@ -20,5 +20,5 @@ move = bot.get_move(test_board, "white", rights, None)
 
 end = time.time()
 
-print("Bot move:", move)
+print("Bot move:",move)
 print("Time taken:", round(end - start, 2), "seconds")

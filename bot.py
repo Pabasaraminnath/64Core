@@ -540,6 +540,28 @@ def get_move(board,color,rights,last_pawn,difficulty):
 
     return random.choice(best)
 
+def rate_move(before,after,color):
+    old_score = evaluate(before)
+    new_score = evaluate(after)
+
+    if color == "white":
+        change = new_score - old_score
+    else:
+        change = old_score - new_score
+
+    if change >= 5:
+        return "Great"
+    elif change >= 2:
+        return "Best"
+    elif change >= 0:
+        return "Good"
+    elif change >= -3:
+        return "Inaccuracy"
+    elif change >= -7:
+        return "Mistake"
+    else:
+        return "Blunder"
+
 def copy_board(board):
     new_board=[]
     for row in board:
