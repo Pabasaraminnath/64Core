@@ -128,6 +128,11 @@ def bot_move():
     move = bot.get_move(board.board,"black",rights,last_pawn,difficulty)
 
     if move == None:
+        if pieces.in_check(board.board,"black"):
+            message = "Checkmate"
+        else:
+            message = "Stalemate"
+        game_over =True
         return
     
     old_board = [row.copy() for row in board.board]
