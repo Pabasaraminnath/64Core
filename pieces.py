@@ -4,7 +4,7 @@ def pawn_moves(board,row,col,last_pawn = None):
     piece = board[row][col]
 
     if piece == "P":
-        direction = -1
+        direction = -1 
 
         if row > 0 and board [row -1][col] == ".":
             moves.append((row -1,col))
@@ -250,6 +250,7 @@ def in_check(board,color):
 
 def legal(board,row,col,color,rights=None,last_pawn = None):
     piece = board[row][col]
+    moves = []
 
     if piece.lower()=="p":
         moves = pawn_moves(board,row,col,last_pawn)

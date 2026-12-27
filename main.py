@@ -158,7 +158,8 @@ def draw_eval():
         score = -500 
 
     height = 340
-    white_height = int((score + 500)/ 1000 * height)
+    score_position = (score + 500) / 1000
+    white_height = int(height * score_position)
     black_height = height - white_height
 
     pygame.draw.rect(screen,(230,230,230),(655,150,24,black_height))
@@ -167,23 +168,24 @@ def draw_eval():
 
     font = pygame.font.SysFont(None,25)
     value = score / 100
+    value = score / 100
+    value_text = "+" + str(round(value,1)) if value > 0 else str(round(value,1))
 
-    if value > 0:
-        value ="+" + str(round(value,1))
-    else:
-        value = str(round(value,1))
-
-    text = font.render(value,True,(255,255,255))
+    text = font.render(value_text,True,(255,255,255))
     screen.blit(text,(650,505))
  
 def draw_clocks():
     font = pygame.font.SysFont(None,30)
     label_font = pygame.font.SysFont(None,20)
 
-    white_min =int(white_time) // 60
-    white_sec = int(white_time) % 60
-    black_min = int(black_time) // 60
-    black_sec = int(black_time) % 60
+    white_seconds = int(white_time)
+    black_seconds = int(black_time)
+
+    white_min =int(white_seconds) // 60
+    white_sec = int(white_seconds) % 60
+
+    black_min = int(black_seconds) // 60
+    black_sec = int(black_seconds) % 60
 
     pygame.draw.rect(screen,(100,100,100),(690,20,120,65))
     pygame.draw.rect(screen,(45,48,56),(690,555,120,65))
@@ -220,11 +222,12 @@ def draw_history():
         row = (i - start) //2
         y = 155 + row * 30
 
-        number = font.render(str(i//2 + 1)+ ".",True,(160,160,160))
+        move_number = i // 2 + 1
+        number = font.render(str(move_number),True,(160,160,160))
         screen.blit(number,(685,y))
 
         white = font.render(history[i],True,(255,255,255))
-        screen.blit(number,(705,y))
+        screen.blit(white,(705,y))
 
         if i + 1 < len(history):
             black = font.render(history[i+1],True,(190,190,190))
@@ -248,7 +251,7 @@ def draw_history():
         small_piece = pygame.transform.scale(images[piece],(18,18))
         screen.blit(small_piece,(x,530))
         x += 20
-        
+
 def draw_replay():
     font =pygame.font.SysFont(None,28)
     small_font = pygame.font.SysFont(None,24)
@@ -290,8 +293,9 @@ def move_text(move):
     new_row = move[2]
     new_col =move[3]
 
-    start = chr(old_col + 97) + str(8 - old_row)
-    end = chr(new_col + 97) + str(8 - new_row)
+    columns ="abcdefg"
+    start = columns[old_col] + str(8 - old_row)
+    end = columns[new_col] +str(8 - new_row)
 
     return start + "-" + end
 
@@ -365,6 +369,7 @@ def bot_move():
         if positions.count(get_position()) >= 3:
             game_over = True
             message = "Draw by Threefold Repetition"
+
 
 while running:
 
@@ -533,14 +538,21 @@ while running:
             x = event.pos[0] // 80
             y= event.pos[1] // 80
 
-            if selected == None:
-                piece = board.board[y][x]
+            if selected is None:
+               piece = board.board[y][x]
 
-                if piece != "." and (piece.isupper() and turn == "white" or piece.islower() and turn == "black"):
+               if piece == ".":
+                    continue
+
+               correct_color = piece.isupper() and turn == "white" or piece.islower() and turn == "black"
+
+               if correct_color:
                     selected = (y,x)
                     rights = [white_king,black_king,white_left_rook,white_right_rook,black_left_rook,black_right_rook]
                     moves = pieces.legal(board.board,y,x,turn,rights,last_pawn)
-                        
+                    print("Selected:", piece)
+                    print("Legal moves:", moves)
+                                        
             else:
 
                 if(y,x) in moves:
