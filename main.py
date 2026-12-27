@@ -38,6 +38,8 @@ for piece in images:
 selected = None
 moves =[]
 history =[]
+white_captured =[]
+black_captured =[] 
 ratings =[] 
 game_states =[[row[:] for row in board.board]]
 replay_index = 0
@@ -233,6 +235,24 @@ def draw_history():
 
         number = font.render(str(i//2 + 1)+ ".",True,(160,160,160))
 
+    small_font = pygame.font.SysFont(None,20)
+    white_text = small_font.render("White captured:",True,(255,255,255))
+    black_text = small_font.render("Black captured:",True,(255,255,255))
+
+    screen.blit(white_text,(685,470))
+    screen.blit(black_text,(685,515))
+
+    x = 685
+    for piece in white_captured:
+        small_piece = pygame.transform.scale(images[piece],(18,18))
+        screen.blit(small_piece,(x,485))
+        x += 20
+
+    x = 685
+    for piece in black_captured:
+        small_piece = pygame.transform.scale(images[piece],(18,18))
+        screen.blit(small_piece,(x,530))
+        x += 20
 def draw_replay():
     font =pygame.font.SysFont(None,28)
     small_font = pygame.font.SysFont(None,24)
@@ -305,6 +325,11 @@ def bot_move():
 
     piece = board.board[move[0]][move[1]]
     captured = board.board[move[2]][move[3]]
+
+    if captured != ".":
+        black_captured.append(captured)
+    elif piece.lower() =="p" and move[1] != move[3]:
+        black_captured.append("P")
 
     if piece.lower() == "p" or captured !=".":
         half_moves = 0
@@ -387,6 +412,8 @@ while running:
                     ratings = []
                     turn ="white"
                     history =[]
+                    white_captured =[]
+                    black_captured =[]
                     positions =[]
                     selected = None
                     moves =[]
@@ -547,6 +574,22 @@ while running:
                     old_color = turn
                     old_last_pawn = last_pawn
                     piece = board.board[old_y][old_x]
+
+                    captured = board.board[y][x]
+
+                    if captured !=".":
+                        if turn == "white":
+                            white_captured.append(captured)
+                        else:
+                            black_captured.append(captured)
+
+                    elif piece.lower() =="p" and old_x != x:
+                        if turn == "white":
+                            white_captured.append("p")
+                        else:
+                            black_captured.append("P")
+
+                    
 
                     if piece.lower() == "p" or board.board[y][x] != ".":
                         half_moves = 0
