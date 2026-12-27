@@ -147,13 +147,13 @@ def draw_eval():
     score = bot.evaluate(board.board)
     value = score /100
 
-    if score > 1000:
-        score = 1000
-    elif score < -1000:
-        score = -1000
+    if score > 500:
+        score = 500
+    elif score < -500:
+        score = -500 
 
     height = 340
-    white_height = int((score + 1000)/ 2000 * height)
+    white_height = int((score + 500)/ 1000 * height)
     black_height = height - white_height
 
     pygame.draw.rect(screen,(230,230,230),(655,150,24,black_height))
@@ -265,8 +265,8 @@ def draw_replay():
     label= small_font.render("Move rating:",True,(180,180,180))
     result=font.render(rating,True,(255,220,140))
 
-    screen.blit(label,(660,430))
-    screen.blit(result,(660,460))
+    screen.blit(label,(680,430))
+    screen.blit(result,(680,460))
 
 def move_text(move):
     old_row = move[0]
@@ -749,7 +749,7 @@ while running:
 
         analysis_font = pygame.font.SysFont(None,25)
         analysis_text = analysis_font.render("GAME ANALYSIS",True,(255,255,255))
-        screen.blit(analysis_text,(228,448))
+        screen.blit(analysis_text,(260,448))
         
     if promote:
         for i,choice in enumerate(choices):
