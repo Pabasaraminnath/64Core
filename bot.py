@@ -490,12 +490,12 @@ def get_move(board,color,rights,last_pawn,difficulty):
 
     best =[]
     if color == "white":
-        high = -9999
+        high = float("-inf")
     else:
-        high = 9999
+        high = float("inf")
 
-    alpha = -9999
-    beta = 9999
+    alpha = float("-inf")
+    beta = float("inf")
 
     if difficulty == "easy":
         depth = 1
