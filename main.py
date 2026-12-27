@@ -118,6 +118,7 @@ def draw_difficulty():
         screen.blit(text,(260,245 + i * 90))
 
 def bot_move():
+    global half_moves
     global turn,last_pawn,rights
     global white_king,black_king
     global white_left_rook,white_right_rook
@@ -131,6 +132,13 @@ def bot_move():
     old_board = [row.copy() for row in board.board]
     old_rights = rights.copy()
 
+    piece = board.board[move[0]][move[1]]
+    captured = board.board[move[2]][move[3]]
+
+    if piece.lower() == "p" or captured !=".":
+        half_moves = 0
+    else:
+        half_moves += 1
     board.board =bot.make_move(board.board,move)
     rights = bot.update_rights(old_board,move,old_rights)
     white_king = rights[0]
@@ -141,8 +149,8 @@ def bot_move():
     black_right_rook=rights[5]
 
     last_pawn = bot.get_last(old_board,move)
-
     turn = "white"
+    positions.append(get_position())
 
 while running:
     for event in pygame.event.get():
