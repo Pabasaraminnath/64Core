@@ -354,7 +354,7 @@ def search(board,color,rights,last_pawn,alpha,beta,depth):
 
 def minimax(board,color,rights,last_pawn,depth,alpha,beta):
     if depth == 0:
-        return search(board,color,rights,last_pawn,alpha,beta,6)
+        return search(board,color,rights,last_pawn,alpha,beta,2)
       
     moves = get_moves(board,color,rights,last_pawn)
 

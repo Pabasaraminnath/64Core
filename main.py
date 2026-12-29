@@ -39,14 +39,17 @@ for piece in names:
 
 selected = None
 moves =[]
+
 history =[]
 white_captured =[]
 black_captured =[] 
+
 opening ="Starting Position"
 ratings =[] 
 game_states =[[row[:] for row in board.board]]
 replay_index = 0
 analysis_mode = False
+
 turn ="white"
 positions = []
 half_moves = 0
@@ -102,6 +105,10 @@ positions.append(get_position())
 if positions.count(get_position()) >=3:
     game_over= True
     message="Draw by threefold Repetition"
+
+def check_gameover():
+    global game_over,message
+
 
 def draw_menu():
     screen.fill((40,40,40))
@@ -220,7 +227,7 @@ def draw_history():
 
     for i in range(start,len(history),2):
         row = (i - start) //2
-        y = 155 + row * 30
+        y = 155 + row * 22
 
         move_number = i // 2 + 1
         number = font.render(str(move_number),True,(160,160,160))
@@ -282,10 +289,10 @@ def draw_replay():
         rating = "Starting position"
 
     label= small_font.render("Move rating:",True,(180,180,180))
-    result=font.render(rating,True,(255,220,140))
+    result=small_font.render(rating,True,(255,220,140))
 
-    screen.blit(label,(680,430))
-    screen.blit(result,(680,460))
+    screen.blit(label,(680,390))
+    screen.blit(result,(680,420))
 
 def move_text(move):
     old_row = move[0]
@@ -400,7 +407,7 @@ while running:
         if event.type== pygame.MOUSEBUTTONDOWN:
 
             if game_over and not analysis_mode:
-                home_rect = pygame.Rect(250,365,140,40)
+                home_rect = pygame.Rect(250,390,140,40)
 
                 if home_rect.collidepoint(event.pos):
                     game_over = False
