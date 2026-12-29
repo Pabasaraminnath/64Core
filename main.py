@@ -1,16 +1,25 @@
+import os
+import sys
 import pygame
 import board
 import pieces
 import bot
 import time
 
+def resource_path(path):
+    try:
+        base_path = sys._MEIPASS
+    except:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path,path)
+
 pygame.init()
 
 screen = pygame.display.set_mode((820,640))
 pygame.display.set_caption("64Core")
 
-light = pygame.image.load("png/tile_light.png")
-dark = pygame.image.load("png/tile_dark.png")
+light = pygame.image.load(resource_path("png/tile_light.png"))
+dark = pygame.image.load(resource_path("png/tile_dark.png"))
 
 
 light =pygame.transform.scale(light,(80,80))
@@ -34,7 +43,7 @@ names = {
 }
 
 for piece in names:
-    image = pygame.image.load("png/" + names[piece] + ".png")
+    image = pygame.image.load(resource_path("png/" + names[piece] + ".png"))
     images[piece] = pygame.transform.scale(image, (70, 70))
 
 selected = None
